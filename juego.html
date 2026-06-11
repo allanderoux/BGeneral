@@ -14,6 +14,8 @@
     height: 100vh;
     font-family: 'Inter', sans-serif;
     overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   .inapp-container {
@@ -24,20 +26,10 @@
     overflow: hidden;
   }
 
-  /* Fondo degradado dorado como en el diseño */
   .bg {
     position: absolute;
     inset: 0;
     background: radial-gradient(ellipse at 60% 30%, #e8a84a 0%, #c97d20 40%, #a85e10 80%, #7a3e08 100%);
-  }
-
-  /* Textura sutil encima del fondo */
-  .bg::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='28'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    pointer-events: none;
   }
 
   .close-btn {
@@ -48,7 +40,7 @@
     border-radius: 50%;
     width: 28px;
     height: 28px;
-    font-size: 18px;
+    font-size: 16px;
     cursor: pointer;
     line-height: 28px;
     text-align: center;
@@ -58,35 +50,64 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.3);
   }
 
-  /* Área de juego */
   #gameCanvas {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    cursor: none;
+    touch-action: none;
   }
 
-  /* Instrucción */
+  /* Instrucción animada */
   .hint {
     position: absolute;
-    bottom: 30px;
+    bottom: 22px;
     left: 0; right: 0;
-    text-align: center;
-    color: rgba(255,255,255,0.85);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
     pointer-events: none;
-    transition: opacity 0.4s;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    transition: opacity 0.5s;
   }
+  .hint-text {
+    color: rgba(255,255,255,0.9);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+  }
+  .hint-arrow {
+    width: 24px;
+    height: 24px;
+    animation: bounce 1s infinite ease-in-out;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0);  opacity: 0.6; }
+    50%       { transform: translateY(-6px); opacity: 1;   }
+  }
+
+  /* Rastro del desliz */
+  .swipe-indicator {
+    position: absolute;
+    bottom: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.35);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .swipe-indicator.active { opacity: 1; }
 
   /* CTA overlay */
   .cta-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(0,0,0,0.55);
+    background: rgba(0,0,0,0.6);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -96,71 +117,72 @@
     pointer-events: none;
     transition: opacity 0.35s ease;
   }
-
   .cta-overlay.visible {
     opacity: 1;
     pointer-events: all;
   }
 
-  .cta-icon-label {
-    font-size: 42px;
-    margin-bottom: 10px;
-    filter: drop-shadow(0 3px 8px rgba(0,0,0,0.5));
-    animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+  .cta-img-wrap {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: rgba(255,255,255,0.15);
+    margin-bottom: 14px;
+    animation: popIn 0.45s cubic-bezier(0.34,1.56,0.64,1) both;
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.2);
+  }
+  .cta-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .cta-title {
     color: #fff;
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 6px;
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 5px;
     text-align: center;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
-    animation: popIn 0.4s 0.06s cubic-bezier(0.34,1.56,0.64,1) both;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    animation: popIn 0.4s 0.07s cubic-bezier(0.34,1.56,0.64,1) both;
   }
-
   .cta-subtitle {
-    color: rgba(255,255,255,0.8);
+    color: rgba(255,255,255,0.75);
     font-size: 13px;
-    margin-bottom: 28px;
+    margin-bottom: 26px;
     text-align: center;
-    animation: popIn 0.4s 0.1s cubic-bezier(0.34,1.56,0.64,1) both;
+    animation: popIn 0.4s 0.12s cubic-bezier(0.34,1.56,0.64,1) both;
   }
-
   .cta-btn {
     background: #CC0000;
     color: #fff;
     border: none;
     border-radius: 50px;
-    padding: 14px 44px;
+    padding: 14px 48px;
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
     letter-spacing: 0.3px;
-    box-shadow: 0 4px 20px rgba(204,0,0,0.45);
-    animation: popIn 0.4s 0.15s cubic-bezier(0.34,1.56,0.64,1) both;
+    box-shadow: 0 4px 20px rgba(204,0,0,0.5);
+    animation: popIn 0.4s 0.17s cubic-bezier(0.34,1.56,0.64,1) both;
     transition: transform 0.15s, box-shadow 0.15s;
   }
-
-  .cta-btn:active {
-    transform: scale(0.96);
-    box-shadow: 0 2px 10px rgba(204,0,0,0.35);
-  }
-
+  .cta-btn:active { transform: scale(0.96); }
   .cta-retry {
     margin-top: 14px;
     background: none;
     border: none;
-    color: rgba(255,255,255,0.65);
+    color: rgba(255,255,255,0.55);
     font-size: 12px;
     cursor: pointer;
     text-decoration: underline;
-    animation: popIn 0.4s 0.2s cubic-bezier(0.34,1.56,0.64,1) both;
+    animation: popIn 0.4s 0.22s cubic-bezier(0.34,1.56,0.64,1) both;
   }
 
   @keyframes popIn {
-    from { opacity: 0; transform: scale(0.7); }
-    to   { opacity: 1; transform: scale(1); }
+    from { opacity:0; transform:scale(0.65); }
+    to   { opacity:1; transform:scale(1);    }
   }
 </style>
 </head>
@@ -170,6 +192,7 @@
 
   <div class="bg"></div>
 
+  <!-- INICIO dismiss -->
   <button class="close-btn" onclick="
     brazeBridge.logClick('close-btn');
     brazeBridge.logCustomEvent('Interaccion', {
@@ -178,22 +201,32 @@
     });
     brazeBridge.closeMessage()
   ">✕</button>
+  <!-- FIN dismiss -->
 
   <canvas id="gameCanvas"></canvas>
 
-  <p class="hint" id="hint">Desliza hacia arriba para lanzar ⚽</p>
+  <!-- Instrucción -->
+  <div class="hint" id="hint">
+    <span class="hint-text">Desliza hacia arriba para lanzar</span>
+    <svg class="hint-arrow" viewBox="0 0 24 24" fill="none">
+      <path d="M12 20V4M12 4L6 10M12 4L18 10" stroke="white" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
 
   <!-- CTA Overlay -->
   <div class="cta-overlay" id="ctaOverlay">
-    <div class="cta-icon-label" id="ctaIcon">🎯</div>
-    <div class="cta-title" id="ctaTitle">¡Anotaste!</div>
+    <div class="cta-img-wrap">
+      <img id="ctaIconImg" src="" alt="">
+    </div>
+    <div class="cta-title"    id="ctaTitle">¡Anotaste!</div>
     <div class="cta-subtitle" id="ctaSubtitle">Descubre esta categoría</div>
-    <a href="PLACEHOLDER_DEEPLINK" id="ctaBtn" style="text-decoration:none">
+    <a href="PLACEHOLDER_DEEPLINK" id="ctaLink" style="text-decoration:none">
       <button class="cta-btn" onclick="
         brazeBridge.logClick('cta-btn');
         brazeBridge.logCustomEvent('Interaccion', {
           inapp_id: 'TDA_inapp_atmjugada_20260615',
-          action: 'cta_click-TDA_inapp_atmjugada_20260615'
+          action:   'cta_click-TDA_inapp_atmjugada_20260615'
         })
       ">Conocer más</button>
     </a>
@@ -203,14 +236,44 @@
 </div>
 
 <script>
-// ─── CONFIGURACIÓN DE ÍTEMS ───────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════
+//  ▸ ZONA DE CONFIGURACIÓN — sustituye las URLs por tus PNGs reales
+// ════════════════════════════════════════════════════════════════
+
+// URL del balón (PNG circular o cualquier imagen cuadrada — se dibuja recortada en círculo)
+const BALL_IMG_URL = 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Soccerball.svg/240px-Soccerball.svg.png';
+
+// Íconos circulares — sustituye src por tus assets de Braze
 const ITEMS = [
-  { id: 'auto',       emoji: '🚗', label: 'Tu próximo auto',      sub: 'Financia tu vehículo ideal',   logId: 'item_auto'       },
-  { id: 'avion',      emoji: '✈️', label: '¡A volar!',            sub: 'Financia tu próximo viaje',    logId: 'item_avion'      },
-  { id: 'graduacion', emoji: '🎓', label: 'Invierte en ti',       sub: 'Financia tus estudios',        logId: 'item_graduacion' },
+  {
+    id:    'auto',
+    src:   'https://cdn-icons-png.flaticon.com/512/743/743007.png',   // ← reemplazar
+    label: 'Tu próximo auto',
+    sub:   'Financia tu vehículo ideal',
+    logId: 'item_auto',
+    x: 165, y: 155   // centro-arriba
+  },
+  {
+    id:    'avion',
+    src:   'https://cdn-icons-png.flaticon.com/512/561/561127.png',   // ← reemplazar
+    label: '¡A volar!',
+    sub:   'Financia tu próximo viaje',
+    logId: 'item_avion',
+    x: 82,  y: 225   // izquierda
+  },
+  {
+    id:    'graduacion',
+    src:   'https://cdn-icons-png.flaticon.com/512/2490/2490395.png', // ← reemplazar
+    label: 'Invierte en ti',
+    sub:   'Financia tus estudios',
+    logId: 'item_graduacion',
+    x: 248, y: 225   // derecha
+  },
 ];
 
-// ─── SETUP CANVAS ──────────────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════
+//  SETUP
+// ════════════════════════════════════════════════════════════════
 const canvas  = document.getElementById('gameCanvas');
 const ctx     = canvas.getContext('2d');
 const hint    = document.getElementById('hint');
@@ -220,37 +283,53 @@ const W = 330, H = 620;
 canvas.width  = W;
 canvas.height = H;
 
-// ─── POSICIONES DE LOS ÍCONOS ──────────────────────────────────────────────
-//  Triángulo invertido: auto arriba-centro, avión arriba-izq, grad arriba-der
-const ICON_R = 38;
-const icons = [
-  { ...ITEMS[0], x: W/2,       y: 155 }, // auto   - centro
-  { ...ITEMS[1], x: W*0.25,    y: 220 }, // avión  - izquierda
-  { ...ITEMS[2], x: W*0.75,    y: 220 }, // grad   - derecha
-];
-
-// ─── ESTADO DEL BALÓN ──────────────────────────────────────────────────────
-const BALL_R   = 22;
+const ICON_R = 40;   // radio del círculo del ícono
+const BALL_R = 24;   // radio del balón
 const BALL_START_X = W / 2;
-const BALL_START_Y = H - 90;
+const BALL_START_Y = H - 80;
 
-let ball = {
-  x: BALL_START_X, y: BALL_START_Y,
-  vx: 0, vy: 0,
-  angle: 0,
-  inFlight: false,
-  landed: false,
+// ─── Cargar imágenes ───────────────────────────────────────────
+function loadImg(src) {
+  return new Promise(res => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload  = () => res(img);
+    img.onerror = () => res(null);
+    img.src = src;
+  });
+}
+
+let ballImg  = null;
+let iconImgs = [];
+let imgsReady = false;
+
+async function preload() {
+  ballImg  = await loadImg(BALL_IMG_URL);
+  iconImgs = await Promise.all(ITEMS.map(it => loadImg(it.src)));
+  imgsReady = true;
+}
+preload();
+
+// ─── Estado del balón ──────────────────────────────────────────
+let ball = { x: BALL_START_X, y: BALL_START_Y, vx: 0, vy: 0,
+             angle: 0, inFlight: false, landed: false };
+
+// ─── Estado del gesto ─────────────────────────────────────────
+// Se registra la posición del dedo (en cualquier parte del canvas)
+// y se calcula velocidad a partir del desplazamiento total del swipe.
+let gesture = {
+  active:  false,
+  startX:  0, startY: 0,
+  prevX:   0, prevY: 0,
+  curX:    0, curY:  0,
+  history: []   // últimas N posiciones para calcular velocidad real
 };
 
-// ─── ARRASTRE PARA LANZAR ─────────────────────────────────────────────────
-let drag = { active: false, startX: 0, startY: 0, curX: 0, curY: 0 };
 let gameActive = true;
-let hitIcon = null;
+let hitIcon    = null;
+let particles  = [];
 
-// Partículas de celebración
-let particles = [];
-
-// ─── TOUCH / MOUSE ────────────────────────────────────────────────────────
+// ─── Eventos touch / mouse ─────────────────────────────────────
 canvas.addEventListener('mousedown',  e => onDown(getPos(e)));
 canvas.addEventListener('mousemove',  e => onMove(getPos(e)));
 canvas.addEventListener('mouseup',    e => onUp(getPos(e)));
@@ -259,97 +338,137 @@ canvas.addEventListener('touchmove',  e => { e.preventDefault(); onMove(getPos(e
 canvas.addEventListener('touchend',   e => { e.preventDefault(); onUp(getPos(e.changedTouches[0])); }, {passive:false});
 
 function getPos(e) {
-  const rect = canvas.getBoundingClientRect();
+  const rect  = canvas.getBoundingClientRect();
   const scaleX = W / rect.width;
   const scaleY = H / rect.height;
-  return { x: (e.clientX - rect.left) * scaleX, y: (e.clientY - rect.top) * scaleY };
+  return {
+    x: (e.clientX - rect.left) * scaleX,
+    y: (e.clientY - rect.top)  * scaleY,
+    t: performance.now()
+  };
 }
 
 function onDown(p) {
   if (!gameActive || ball.inFlight) return;
-  const dx = p.x - ball.x, dy = p.y - ball.y;
-  if (Math.hypot(dx, dy) < BALL_R + 20) {
-    drag.active = true;
-    drag.startX = p.x; drag.startY = p.y;
-    drag.curX   = p.x; drag.curY   = p.y;
-  }
+  gesture.active  = true;
+  gesture.startX  = p.x;
+  gesture.startY  = p.y;
+  gesture.prevX   = p.x;
+  gesture.prevY   = p.y;
+  gesture.curX    = p.x;
+  gesture.curY    = p.y;
+  gesture.history = [p];
 }
+
 function onMove(p) {
-  if (!drag.active) return;
-  drag.curX = p.x; drag.curY = p.y;
-}
-function onUp(p) {
-  if (!drag.active) return;
-  drag.active = false;
-  const dx = drag.startX - p.x;
-  const dy = drag.startY - p.y;
-  const dist = Math.hypot(dx, dy);
-  if (dist > 15) {
-    const power = Math.min(dist / 120, 1);
-    ball.vx = dx * power * 0.18;
-    ball.vy = dy * power * 0.22;
-    ball.inFlight = true;
-    hint.style.opacity = '0';
+  if (!gesture.active) return;
+  gesture.prevX = gesture.curX;
+  gesture.prevY = gesture.curY;
+  gesture.curX  = p.x;
+  gesture.curY  = p.y;
+  gesture.history.push(p);
+  // Mantener solo los últimos 8 puntos para calcular velocidad
+  if (gesture.history.length > 8) gesture.history.shift();
+
+  // Mover el balón con el dedo (efecto de arrastre visual)
+  if (!ball.inFlight) {
+    ball.x = p.x;
+    ball.y = p.y;
   }
 }
 
-// ─── FÍSICA ───────────────────────────────────────────────────────────────
-const GRAVITY = 0.38;
-const FRICTION = 0.97;
+function onUp(p) {
+  if (!gesture.active) return;
+  gesture.active = false;
+
+  const hist = gesture.history;
+  if (hist.length < 2) { resetBall(); return; }
+
+  // Usar los últimos puntos para calcular velocidad real
+  const recent = hist.slice(-4);
+  const dt = (recent[recent.length-1].t - recent[0].t) || 16;
+  const dx = recent[recent.length-1].x - recent[0].x;
+  const dy = recent[recent.length-1].y - recent[0].y;
+
+  const totalDy = gesture.startY - p.y;   // cuánto subió
+  if (totalDy < 20) { resetBall(); return; } // solo acepta gestos hacia arriba
+
+  // Velocidad proporcional a la velocidad real del dedo
+  const speedX = (dx / dt) * 16;
+  const speedY = (dy / dt) * 16;
+
+  // Clamp para no lanzar demasiado fuerte
+  const MAX_SPD = 14;
+  ball.vx = Math.max(-MAX_SPD, Math.min(MAX_SPD, speedX));
+  ball.vy = Math.max(-MAX_SPD, Math.min(MAX_SPD, speedY));
+
+  // Asegurar que siempre vaya hacia arriba
+  if (ball.vy > -3) ball.vy = -6;
+
+  // Resetear balón a posición de inicio para el vuelo (el balón saltó del dedo)
+  ball.x = p.x;
+  ball.y = p.y;
+  ball.inFlight = true;
+  hint.style.opacity = '0';
+}
+
+// ─── Física ───────────────────────────────────────────────────
+const GRAVITY  = 0.36;
+const FRICTION = 0.985;
 
 function updateBall() {
   if (!ball.inFlight || ball.landed) return;
-  ball.vy += GRAVITY;
-  ball.vx *= FRICTION;
-  ball.x  += ball.vx;
-  ball.y  += ball.vy;
-  ball.angle += ball.vx * 0.06;
 
-  // Rebotar en paredes
-  if (ball.x - BALL_R < 0) { ball.x = BALL_R; ball.vx *= -0.6; }
-  if (ball.x + BALL_R > W) { ball.x = W - BALL_R; ball.vx *= -0.6; }
+  ball.vy    += GRAVITY;
+  ball.vx    *= FRICTION;
+  ball.x     += ball.vx;
+  ball.y     += ball.vy;
+  ball.angle += ball.vx * 0.05;
 
-  // Detectar colisión con íconos
-  for (const icon of icons) {
-    const dx = ball.x - icon.x, dy = ball.y - icon.y;
+  // Paredes
+  if (ball.x - BALL_R < 0)  { ball.x = BALL_R;     ball.vx *= -0.55; }
+  if (ball.x + BALL_R > W)  { ball.x = W - BALL_R; ball.vx *= -0.55; }
+
+  // Colisión con íconos
+  for (let i = 0; i < ITEMS.length; i++) {
+    const icon = ITEMS[i];
+    const dx   = ball.x - icon.x;
+    const dy   = ball.y - icon.y;
     const dist = Math.hypot(dx, dy);
-    if (dist < ICON_R + BALL_R - 8) {
-      ball.landed  = true;
+    if (dist < ICON_R + BALL_R - 6) {
+      ball.landed   = true;
       ball.inFlight = false;
-      hitIcon = icon;
+      hitIcon = { ...icon, imgEl: iconImgs[i] };
       spawnParticles(icon.x, icon.y);
-      // Registrar golpe al ícono
       try {
         brazeBridge.logClick(icon.logId);
         brazeBridge.logCustomEvent('Interaccion', {
           inapp_id: 'TDA_inapp_atmjugada_20260615',
-          action: 'hit-' + icon.id + '-TDA_inapp_atmjugada_20260615'
+          action:   'hit-' + icon.id + '-TDA_inapp_atmjugada_20260615'
         });
       } catch(e) {}
-      setTimeout(() => showCTA(icon), 900);
+      setTimeout(() => showCTA(hitIcon), 850);
       return;
     }
   }
 
-  // Caída fuera de pantalla (miss)
-  if (ball.y > H + 60) {
-    resetBall();
-  }
+  // Miss — cayó fuera
+  if (ball.y > H + 80) resetBall();
 }
 
-// ─── PARTÍCULAS ───────────────────────────────────────────────────────────
-function spawnParticles(x, y) {
-  const colors = ['#FFD700','#FF6B35','#CC0000','#fff','#FFB347'];
-  for (let i = 0; i < 28; i++) {
-    const angle = Math.random() * Math.PI * 2;
-    const speed = 2 + Math.random() * 4.5;
+// ─── Partículas ───────────────────────────────────────────────
+function spawnParticles(cx, cy) {
+  const colors = ['#FFD700','#FF6B35','#CC0000','#ffffff','#FFB347','#fff176'];
+  for (let i = 0; i < 32; i++) {
+    const a     = Math.random() * Math.PI * 2;
+    const spd   = 2.5 + Math.random() * 5;
     particles.push({
-      x, y,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 2,
+      x: cx, y: cy,
+      vx: Math.cos(a) * spd,
+      vy: Math.sin(a) * spd - 2.5,
       life: 1,
-      decay: 0.025 + Math.random() * 0.02,
-      r: 3 + Math.random() * 4,
+      decay: 0.022 + Math.random() * 0.018,
+      r: 3 + Math.random() * 4.5,
       color: colors[Math.floor(Math.random() * colors.length)]
     });
   }
@@ -358,30 +477,58 @@ function spawnParticles(x, y) {
 function updateParticles() {
   particles = particles.filter(p => p.life > 0);
   particles.forEach(p => {
-    p.x += p.vx; p.y += p.vy;
-    p.vy += 0.15;
+    p.x  += p.vx; p.y += p.vy;
+    p.vy += 0.18;
     p.life -= p.decay;
   });
 }
 
-// ─── DIBUJO ───────────────────────────────────────────────────────────────
+// ─── Dibujo ───────────────────────────────────────────────────
+
+// Dibuja imagen recortada en círculo
+function drawCircleImg(img, cx, cy, r) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.clip();
+  ctx.drawImage(img, cx - r, cy - r, r * 2, r * 2);
+  ctx.restore();
+}
+
 function drawIcons() {
-  icons.forEach(icon => {
-    // Círculo blanco con borde suave
+  ITEMS.forEach((icon, i) => {
+    // Sombra + fondo blanco del círculo
     ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,0.25)';
-    ctx.shadowBlur  = 12;
+    ctx.shadowColor  = 'rgba(0,0,0,0.28)';
+    ctx.shadowBlur   = 14;
+    ctx.shadowOffsetY = 3;
     ctx.beginPath();
     ctx.arc(icon.x, icon.y, ICON_R, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ctx.fillStyle = 'rgba(255,255,255,0.93)';
     ctx.fill();
     ctx.restore();
 
-    // Emoji del ícono
-    ctx.font = '30px serif';
-    ctx.textAlign    = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(icon.emoji, icon.x, icon.y + 1);
+    // Imagen PNG del ícono (o placeholder si no cargó)
+    if (imgsReady && iconImgs[i]) {
+      // Padding interno para que la imagen no llegue al borde
+      drawCircleImg(iconImgs[i], icon.x, icon.y, ICON_R - 8);
+    } else {
+      // Fallback: letra inicial
+      ctx.font = `bold ${ICON_R * 0.9}px sans-serif`;
+      ctx.textAlign    = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#555';
+      ctx.fillText(icon.id[0].toUpperCase(), icon.x, icon.y + 1);
+    }
+
+    // Borde sutil
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(icon.x, icon.y, ICON_R, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+    ctx.lineWidth   = 2;
+    ctx.stroke();
+    ctx.restore();
   });
 }
 
@@ -391,71 +538,73 @@ function drawBall() {
   ctx.rotate(ball.angle);
 
   // Sombra
-  ctx.shadowColor = 'rgba(0,0,0,0.35)';
-  ctx.shadowBlur  = 10;
-  ctx.shadowOffsetY = 4;
+  ctx.shadowColor   = 'rgba(0,0,0,0.4)';
+  ctx.shadowBlur    = 12;
+  ctx.shadowOffsetY = 5;
 
-  // Base blanca
-  ctx.beginPath();
-  ctx.arc(0, 0, BALL_R, 0, Math.PI * 2);
-  ctx.fillStyle = '#f5f5f5';
-  ctx.fill();
-
-  // Paneles negros (patrón fútbol simplificado)
-  ctx.shadowBlur = 0;
-  const patches = [
-    [0, 0], [0, -BALL_R*0.55],
-    [BALL_R*0.48, -BALL_R*0.32], [BALL_R*0.3, BALL_R*0.45],
-    [-BALL_R*0.3, BALL_R*0.45], [-BALL_R*0.48, -BALL_R*0.32],
-  ];
-  patches.forEach(([px, py], i) => {
+  if (imgsReady && ballImg) {
+    // PNG del balón recortado en círculo
     ctx.beginPath();
-    if (i === 0) {
-      // Pentágono central
-      for (let s = 0; s < 5; s++) {
-        const a = (s * 2 * Math.PI / 5) - Math.PI / 2;
-        const r = BALL_R * 0.28;
-        i === 0 ? ctx.lineTo(Math.cos(a)*r, Math.sin(a)*r)
-                : ctx.lineTo(px + Math.cos(a)*r*0.7, py + Math.sin(a)*r*0.7);
-      }
-    } else {
-      for (let s = 0; s < 5; s++) {
-        const a = (s * 2 * Math.PI / 5) - Math.PI / 2;
-        const r = BALL_R * 0.2;
-        ctx.lineTo(px + Math.cos(a)*r, py + Math.sin(a)*r);
-      }
-    }
-    ctx.closePath();
-    ctx.fillStyle = '#1a1a1a';
+    ctx.arc(0, 0, BALL_R, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(ballImg, -BALL_R, -BALL_R, BALL_R * 2, BALL_R * 2);
+  } else {
+    // Fallback vectorial
+    ctx.beginPath();
+    ctx.arc(0, 0, BALL_R, 0, Math.PI * 2);
+    ctx.fillStyle = '#f0f0f0';
     ctx.fill();
-  });
-
-  // Brillo
-  ctx.beginPath();
-  ctx.arc(-BALL_R*0.3, -BALL_R*0.3, BALL_R*0.2, 0, Math.PI*2);
-  ctx.fillStyle = 'rgba(255,255,255,0.3)';
-  ctx.fill();
+    ctx.shadowBlur = 0;
+    // Manchas negras simples
+    [[0,0],[0,-12],[11,-7],[7,10],[-7,10],[-11,-7]].forEach(([px,py], idx) => {
+      ctx.beginPath();
+      for (let s = 0; s < 5; s++) {
+        const a = (s*2*Math.PI/5) - Math.PI/2;
+        const r = idx === 0 ? 6 : 5;
+        ctx.lineTo(px+Math.cos(a)*r, py+Math.sin(a)*r);
+      }
+      ctx.closePath();
+      ctx.fillStyle = '#1a1a1a';
+      ctx.fill();
+    });
+  }
 
   ctx.restore();
 }
 
-function drawDragArrow() {
-  if (!drag.active) return;
-  const dx = drag.startX - drag.curX;
-  const dy = drag.startY - drag.curY;
-  const dist = Math.hypot(dx, dy);
-  if (dist < 8) return;
+// Línea de trayectoria predictiva mientras el dedo se mueve
+function drawSwipeTrail() {
+  if (!gesture.active || ball.inFlight) return;
+  const hist = gesture.history;
+  if (hist.length < 2) return;
 
-  const nx = dx / dist, ny = dy / dist;
-  const len = Math.min(dist * 0.6, 60);
-
+  // Dibujar rastro del dedo
   ctx.save();
-  ctx.strokeStyle = 'rgba(255,255,255,0.55)';
-  ctx.lineWidth = 2.5;
-  ctx.setLineDash([5, 4]);
+  ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+  ctx.lineWidth   = 2;
+  ctx.lineCap     = 'round';
+  ctx.setLineDash([]);
   ctx.beginPath();
-  ctx.moveTo(ball.x, ball.y);
-  ctx.lineTo(ball.x + nx * len, ball.y + ny * len);
+  hist.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+  ctx.stroke();
+
+  // Flecha indicando dirección
+  const last  = hist[hist.length - 1];
+  const prev  = hist[Math.max(0, hist.length - 3)];
+  const adx   = last.x - prev.x;
+  const ady   = last.y - prev.y;
+  const alen  = Math.hypot(adx, ady) || 1;
+  const anx   = adx / alen, any = ady / alen;
+  const ax    = last.x + anx * 14;
+  const ay    = last.y + any * 14;
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+  ctx.lineWidth   = 2;
+  ctx.beginPath();
+  ctx.moveTo(ax, ay);
+  ctx.lineTo(ax - anx*10 + any*5,  ay - any*10 - anx*5);
+  ctx.moveTo(ax, ay);
+  ctx.lineTo(ax - anx*10 - any*5,  ay - any*10 + anx*5);
   ctx.stroke();
   ctx.restore();
 }
@@ -463,8 +612,8 @@ function drawDragArrow() {
 function drawParticles() {
   particles.forEach(p => {
     ctx.save();
-    ctx.globalAlpha = p.life;
-    ctx.fillStyle = p.color;
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.fillStyle   = p.color;
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
     ctx.fill();
@@ -472,12 +621,12 @@ function drawParticles() {
   });
 }
 
-// ─── LOOP ─────────────────────────────────────────────────────────────────
+// ─── Loop ─────────────────────────────────────────────────────
 function loop() {
   ctx.clearRect(0, 0, W, H);
   drawIcons();
-  if (!ball.landed || hitIcon) drawBall();
-  drawDragArrow();
+  drawSwipeTrail();
+  if (!ball.landed) drawBall();
   updateBall();
   updateParticles();
   drawParticles();
@@ -486,19 +635,21 @@ function loop() {
 
 loop();
 
-// ─── HELPERS ──────────────────────────────────────────────────────────────
+// ─── Helpers ──────────────────────────────────────────────────
 function resetBall() {
-  ball.x = BALL_START_X; ball.y = BALL_START_Y;
-  ball.vx = 0; ball.vy = 0;
-  ball.angle = 0;
+  ball.x = BALL_START_X;
+  ball.y = BALL_START_Y;
+  ball.vx = ball.vy = ball.angle = 0;
   ball.inFlight = false;
-  ball.landed = false;
+  ball.landed   = false;
   hint.style.opacity = '1';
 }
 
 function showCTA(icon) {
-  document.getElementById('ctaIcon').textContent    = icon.emoji;
-  document.getElementById('ctaTitle').textContent   = icon.label;
+  const imgEl = document.getElementById('ctaIconImg');
+  imgEl.src = icon.src;
+  imgEl.alt = icon.label;
+  document.getElementById('ctaTitle').textContent    = icon.label;
   document.getElementById('ctaSubtitle').textContent = icon.sub;
   overlay.classList.add('visible');
   gameActive = false;
@@ -506,9 +657,9 @@ function showCTA(icon) {
 
 function retryGame() {
   overlay.classList.remove('visible');
-  gameActive  = true;
-  hitIcon     = null;
-  particles   = [];
+  gameActive = true;
+  hitIcon    = null;
+  particles  = [];
   resetBall();
 }
 </script>
