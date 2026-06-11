@@ -1,0 +1,440 @@
+!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inapp Sticker Panini – Braze</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700;800&display=swap');
+
+  /* ============================================================
+     OVERLAY / BACKDROP
+  ============================================================ */
+  
+
+  body {
+    font-family: 'Inter', sans-serif;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 16px;
+  }
+
+  /* ============================================================
+     MODAL
+     ▸ Cambia --modal-w y --modal-h para ajustar dimensiones
+  ============================================================ */
+ 
+
+  .modal {
+    position: relative;
+    width: 100%;
+    height: 85%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+    background: #54698a;
+  }
+
+  /* ============================================================
+     DISMISS (X)
+     tracking: "close message"
+  ============================================================ */
+  .btn-dismiss {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 100;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-dismiss:hover { background: rgba(0,0,0,0.7); transform: scale(1.1); }
+  .btn-dismiss svg { display:block; }
+
+  /* ============================================================
+     STEPS  (step-1, step-2, step-3)
+  ============================================================ */
+  .step {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+  }
+  .step.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* ============================================================
+     SHARED: imagen de fondo que ocupa todo el modal
+  ============================================================ */
+  .step-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    
+  }
+  .step-gif {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ============================================================
+     PLACEHOLDER VISUALS  (reemplazar con assets reales)
+  ============================================================ */
+
+  
+  
+  
+  .step1-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: white;
+    text-align: center;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .step1-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  /* ============================================================
+     CTA 1
+     tracking: logclick "1"
+  ============================================================ */
+  .cta-1 {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 13px 32px;
+    background-color: #ffffff;
+    color: #004c97;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(204,0,0,0.45);
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cta-1:hover { transform: translateX(-50%) scale(1.04); box-shadow: 0 6px 28px rgba(204,0,0,0.55); }
+  .cta-1:active { transform: translateX(-50%) scale(0.98); }
+  .cta-1 .arrow {
+    display: inline-flex;
+    width: 22px;
+    height: 22px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  /* ============================================================
+     STEP 2: GIF animado
+  ============================================================ */
+  .placeholder-step2 {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #0f2027 0%, #1a3a2a 50%, #0d2a1a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  
+
+  
+
+  .gif-label {
+    margin-top: 32px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============================================================
+     STEP 3: último frame + CTA 2
+  ============================================================ */
+  .placeholder-step3 {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #0a1628 0%, #1a2a1a 50%, #0a1628 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  
+  /* Glow de fondo */
+  .step3-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(45,158,95,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 30% 80%, rgba(204,0,0,0.08) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .step3-title {
+    position: relative;
+    z-index: 2;
+    margin-top: 18px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    color: white;
+    text-align: center;
+    line-height: 1.15;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  .step3-sub {
+    position: relative;
+    z-index: 2;
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    margin-top: 4px;
+    margin-bottom: 20px;
+  }
+
+  /* ============================================================
+     CTA 2
+     tracking: logclick "0"
+     ▸ Reemplaza href="#TU-DEEPLINK-AQUI" con tu URL o deep link
+  ============================================================ */
+  .cta-2 {
+    position: relative;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 37px;
+    background-color: #ffffff;
+    background-size: 200% 100%;
+    color: #004c97;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Inter', sans-serif;;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    bottom: 38px;
+    
+    text-decoration: none;
+    animation: cta2appear 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.2s both, shimmer 2.5s ease-in-out 1s infinite;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  
+  .cta-2:active { transform: scale(0.98); }
+  @keyframes cta2appear {
+    0%   { transform: translateY(16px) scale(0.9); opacity:0; }
+    100% { transform: translateY(0) scale(1); opacity:1; }
+  }
+  @keyframes shimmer {
+    0%,100% { background-position: 100% 0; }
+    50%      { background-position:   0% 0; }
+  }
+  
+
+  /* ============================================================
+     LABEL REEMPLAZAR (solo para preview, quitar en producción)
+  ============================================================ */
+
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+
+    <!-- ══════════════════════════════════════
+         DISMISS X — visible en todos los pasos
+         logclick: "close message"
+    ══════════════════════════════════════ -->
+    <button class="btn-dismiss" id="btnDismiss" onclick="dismissModal()" aria-label="Cerrar">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1 1L11 11M11 1L1 11" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- ══════════════════════════════════════
+         STEP 1 — Imagen paquete cerrado
+         ▸ Para producción: reemplaza .placeholder-step1
+           con: <img class="step-bg" src="TU_IMAGEN_1.png" />
+    ══════════════════════════════════════ -->
+    <div class="step active" id="step1">
+      
+
+     <img class="step-bg" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a063795d49a8b009e2350d9/original.png?1778792340" />
+
+      <!-- CTA 1 — logclick: "1" -->
+      <button class="cta-1" id="cta1" onclick="goStep2()">
+        Descúbrelo aquí
+        <span class="arrow">▶</span>
+      </button>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         STEP 2 — GIF animado
+         ▸ Para producción: reemplaza .placeholder-step2
+           con: <img class="step-gif" id="gifEl" src="TU_GIF.gif" />
+           El JS detecta el final del gif via duración.
+           Ajusta GIF_DURATION_MS con la duración real de tu gif.
+    ══════════════════════════════════════ -->
+    <div class="step" id="step2">
+      
+
+      <img class="step-gif" id="gifEl" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a076d09e7cb68008314eb6a/original.gif?1778871561" />
+
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         STEP 3 — Último frame + CTA 2
+         ▸ Para producción: reemplaza .placeholder-step3
+           con: <img class="step-bg" src="TU_IMAGEN_2.png" />
+    ══════════════════════════════════════ -->
+    <div class="step" id="step3">
+      
+
+      <div class="placeholder-step3">
+        <img class="step-bg" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a0777083cf7c60083a740ec/original.png?1778874117" />
+      
+      </div>
+
+      <div style="position:absolute;bottom:24px;left:0;right:0;display:flex;flex-direction:column;align-items:center;z-index:10;">
+        
+        
+        <!-- CTA 2 — logclick: "0" — reemplaza href con tu deeplink/URL -->
+        <a class="cta-2" href="bgeneralprod://personal/request/products/insurances" id="cta2" onclick="logClickCta2(event)">
+          Solicitalos aquí
+          
+        </a>
+      </div>
+
+    </div>
+
+  </div><!-- /modal -->
+</div><!-- /overlay -->
+
+
+<script>
+  /* ============================================================
+     CONFIGURACIÓN
+     ▸ GIF_DURATION_MS: duración real de tu gif en milisegundos
+       Ejemplo: gif de 3 segundos = 3000
+  ============================================================ */
+  const GIF_DURATION_MS = 6900;
+
+  /* ============================================================
+     BRAZE LOGCLICK HELPERS
+     En producción Braze expone window.braze o brazeBridge.
+     Aquí se hace un fallback seguro para preview.
+  ============================================================ */
+  function brazeLogClick(buttonId) {
+    try {
+      if (window.brazeBridge) {
+        brazeBridge.logClick(buttonId);
+      } else if (window.braze && braze.logInAppMessageButtonClick) {
+        braze.logInAppMessageButtonClick(buttonId);
+      } else {
+        // Preview: muestra en consola
+        console.log('[Braze logClick]', buttonId);
+      }
+    } catch(e) { console.warn('brazeLogClick error', e); }
+  }
+
+  /* ============================================================
+     FLUJO
+  ============================================================ */
+  function goStep2() {
+    // CTA 1 — tracking "1"
+    brazeLogClick('1');
+
+    const s1 = document.getElementById('step1');
+    const s2 = document.getElementById('step2');
+
+    s1.classList.remove('active');
+    s2.classList.add('active');
+
+    // Esperar duración del GIF, luego ir a step 3
+    setTimeout(goStep3, GIF_DURATION_MS);
+  }
+
+  function goStep3() {
+    const s2 = document.getElementById('step2');
+    const s3 = document.getElementById('step3');
+    s2.classList.remove('active');
+    s3.classList.add('active');
+  }
+
+  function logClickCta2(e) {
+    // CTA 2 — tracking "0"
+    brazeLogClick('0');
+    // La navegación al href sigue normalmente.
+    // Si usas deep link nativo en Braze (brazeBridge.closeMessage + navigate),
+    // reemplaza el <a href> por un <button> y llama a brazeBridge.closeMessage() aquí.
+  }
+
+  function dismissModal() {
+    // X — tracking "close message"
+    brazeLogClick('close message');
+    try {
+      if (window.brazeBridge) brazeBridge.closeMessage();
+    } catch(e) {}
+    document.getElementById('overlay').style.display = 'none';
+  }
+</script>
+</body>
