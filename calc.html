@@ -1,0 +1,611 @@
+<!doctype html>
+<html >
+  <head>
+    <title>Modal Message</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <style id="global-styles">
+      
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      min-height: 100%;
+    }
+    body {
+      margin: 0;
+      height: 100%;
+      font-family: -apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    }
+  
+    </style>
+    <script>
+      window.bzMetadata = {
+        trackingInfo: "REPLACE_THIS_WITH_TRACKING_INFO_ID",
+      };
+    </script>
+    <style class="page-styles" id="PJsM7Tl2rJw8ouaYi-styles">.bz-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+  }
+  .bz-page.inactive {
+    display: none;
+  }
+  .bz-page.active {
+    display: flex;
+  }* { box-sizing: border-box; } body {margin: 0;}.bz-page{display: -webkit-box;display: -webkit-flex;display: -moz-box;display: flex;-webkit-box-align:center;-webkit-align-items:center;-moz-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;-moz-box-pack:center;-ms-flex-pack:center;justify-content:center;height:100%;width:100%;}.bz-page.inactive{display:none;}.bz-page.active{display: -webkit-box;display: -webkit-flex;display: -moz-box;display: flex;}.bz-background{-webkit-box-align:center;-webkit-align-items:center;-moz-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;-moz-box-pack:center;-ms-flex-pack:center;justify-content:center;background-color:#333333BF;display: -webkit-box;display: -webkit-flex;display: -moz-box;display: flex;-webkit-box-orient:vertical;-webkit-box-direction:reverse;-webkit-flex-direction:column-reverse;-moz-box-orient:vertical;-moz-box-direction:reverse;-ms-flex-direction:column-reverse;flex-direction:column-reverse;position:fixed;width:100%;height:100%;left:0;top:0;padding-top:15px;padding-bottom:15px;overflow:hidden;}.bz-modal{--sat:0px;--sar:0px;--sab:0px;--sal:0px;padding:var(--sat) var(--sar) var(--sab) var(--sal);background-color:#FFFFFF;-webkit-border-radius:8px;-moz-border-radius:8px;border-radius:8px;-webkit-box-shadow:0 0 4px rgba(0, 0, 0, 0.3);-moz-box-shadow:0 0 4px rgba(0, 0, 0, 0.3);box-shadow:0 0 4px rgba(0, 0, 0, 0.3);-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;display: -webkit-box;display: -webkit-flex;display: -moz-box;display: flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;-moz-box-orient:vertical;-moz-box-direction:normal;-ms-flex-direction:column;flex-direction:column;min-height:100px;overflow:auto;position:relative;max-width:96%;width:450px;max-height:720px;}body .bz-modal.bz-modal-fullscreen > .bz-close-btn{padding-top:max(15px, var(--sat));}.bz-close-btn{fill:#c4c4c4;-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box;background-color:#FFFFFF00;border:none;width:15px;min-width:15px;min-height:15px;height:15px;cursor:pointer;display:block;font-size:15px;line-height:0;padding:15px;text-align:center;z-index:1;position:absolute;top:0;right:0;}.bz-close-btn svg{width:100%;height:100%;-webkit-transition:0.2s ease;-o-transition:0.2s ease;-moz-transition:0.2s ease;transition:0.2s ease;}.bz-modal-top-controls > .bz-close-btn{position:relative;top:auto;right:auto;}.bz-bg-close-button-outside .bz-modal > .bz-close-btn{display:none;}.bz-btn{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;-webkit-border-radius:8px;-moz-border-radius:8px;border-radius:8px;-webkit-box-shadow:none;-moz-box-shadow:none;box-shadow:none;cursor:pointer;display:inline-block;font-size:14px;font-weight:700;line-height:150%;letter-spacing:normal;max-width:100%;width:auto;padding:15px 25px;position:relative;font-family:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;border:0;background-color:#008294;color:#FFFFFF;-webkit-transition:0.2s ease;-o-transition:0.2s ease;-moz-transition:0.2s ease;transition:0.2s ease;word-wrap:break-word;white-space:normal;text-align:center;overflow:hidden;}.bz-btn:after{content:'';position:absolute;width:100%;height:100%;top:0;left:0;opacity:0;-webkit-transition:0.2s ease;-o-transition:0.2s ease;-moz-transition:0.2s ease;transition:0.2s ease;}.bz-btn:active:after{background-color:rgba(0, 0, 0, 0.08);opacity:1;}.bz-btn:focus-visible:after{background-color:rgba(0, 0, 0, 0.25);opacity:1;}.bz-text{width:100%;font-family:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;font-weight:normal;line-height:150%;word-wrap:break-word;}.bz-smart-block .bz_checkbox--text{color:inherit;font:inherit;}.bz_select--dropdown div{color:#101B24;padding:12px 16px;text-decoration:none;display:block;background-color:#FFFFFF;}.bz_select--dropdown div[hidden="true"]{display:none;}.bz_select--dropdown div:hover{background-color:#E9EBED;}.bz_input--input:focus:not(:disabled), .bz_input--input:active:not(:disabled){border-width:2px;border-color:#008294;background:#FFFFFF;caret-color:#008294;}.bz_input--input:hover:not(:disabled){border-color:#2E3C47;}.bz-pin-row-top-section{-webkit-box-flex:0;-webkit-flex-grow:0;-moz-box-flex:0;-ms-flex-positive:0;flex-grow:0;}.bz-pin-row-bottom-section{-webkit-box-flex:1;-webkit-flex-grow:1;-moz-box-flex:1;-ms-flex-positive:1;flex-grow:1;-webkit-box-pack:end;-webkit-justify-content:end;-moz-box-pack:end;-ms-flex-pack:end;justify-content:end;}.bz-pin-row-section{width:100%;display: -webkit-box;display: -webkit-flex;display: -moz-box;display: flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;-moz-box-orient:vertical;-moz-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-align:center;-webkit-align-items:center;-moz-box-align:center;-ms-flex-align:center;align-items:center;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;}.bz-text .bz-link, .bz-title  .bz-link{display:unset;padding:unset;width:unset;}.bz-column{display: -webkit-box;display: -webkit-flex;display: -moz-box;display: flex;height:auto;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;-moz-box-orient:vertical;-moz-box-direction:normal;-ms-flex-direction:column;flex-direction:column;overflow-x:hidden;-webkit-box-align:center;-webkit-align-items:center;-moz-box-align:center;-ms-flex-align:center;align-items:center;-webkit-align-self:stretch;-ms-flex-item-align:stretch;-ms-grid-row-align:stretch;align-self:stretch;}.bz_email_input--area > .bz_input--input{margin-left:0px;}.bz_email_input--area > .is-invalid{border-color:#D32F4C;}.bz_email_input--area > .shake{-webkit-animation:shake 0.5s infinite;-moz-animation:shake 0.5s infinite;-o-animation:shake 0.5s infinite;animation:shake 0.5s infinite;}.bz_dropdown_container .bz_native_select_container{width:100%;}.bz_dropdown_container > .is-invalid{border-color:#D32F4C;}.bz_dropdown_container > .shake{-webkit-animation:shake 0.5s infinite;-moz-animation:shake 0.5s infinite;-o-animation:shake 0.5s infinite;animation:shake 0.5s infinite;}.bz-close-btn:hover svg{fill-opacity:0.8;}.bz-btn:hover{opacity:0.8;}.bz-btn:focus:after{background-color:rgba(0, 0, 0, 0.25);opacity:1;}.bz-text.bz_input_field_capture--label{display:block;text-align:start;vertical-align:bottom;color:#2E3C47;font-weight:700;font-size:13px;}.bz-text.bz_email_input--label{display:block;text-align:start;vertical-align:bottom;color:#2E3C47;font-weight:700;font-size:13px;}.bz-text.bz_phone_number_input--label{display:block;text-align:start;vertical-align:bottom;color:#2E3C47;font-weight:700;font-size:13px;}.bz-text.bz-choice-group-legend{display:block;text-align:start;vertical-align:bottom;color:#2E3C47;font-weight:700;font-size:13px;}.bz-row{display: -webkit-box;display: -webkit-flex;display: -moz-box;display: flex;width:100%;-webkit-box-orient:horizontal;-webkit-box-direction:normal;-webkit-flex-direction:row;-moz-box-orient:horizontal;-moz-box-direction:normal;-ms-flex-direction:row;flex-direction:row;overflow:unset;padding:5px 30px;-webkit-box-align:start;-webkit-align-items:flex-start;-moz-box-align:start;-ms-flex-align:start;align-items:flex-start;}.bz-row.constrained-content-width{position:relative;max-width:var(--bz-DND-content-width, 100%);margin-left:auto;margin-right:auto;z-index:0;}.bz-row.constrained-content-width::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;-webkit-transform:translateX(-50%);-moz-transform:translateX(-50%);-ms-transform:translateX(-50%);-o-transform:translateX(-50%);transform:translateX(-50%);background-color:inherit;background-image:inherit;background-repeat:inherit;background-position:inherit;-webkit-background-size:inherit inherit;-moz-background-size:inherit;-o-background-size:inherit;background-size:inherit;z-index:-1;pointer-events:none;}.bz-sctn{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;width:100%;display: -webkit-box;display: -webkit-flex;display: -moz-box;display: flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;-moz-box-orient:vertical;-moz-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-flex:0;-webkit-flex-grow:0;-moz-box-flex:0;-ms-flex-positive:0;flex-grow:0;-webkit-box-align:center;-webkit-align-items:center;-moz-box-align:center;-ms-flex-align:center;align-items:center;position:relative;text-align:center;overflow:hidden;overflow-y:auto;}.bz-sctn:not(:empty){min-height:50px;}.bz-sctn::-webkit-scrollbar{-webkit-appearance:none;width:14px;}.bz-sctn::-webkit-scrollbar-thumb{-webkit-appearance:none;border:4px solid rgba(0, 0, 0, 0);background-clip:padding-box;-webkit-border-radius:7px;border-radius:7px;background-color:rgba(0, 0, 0, 0.2);}.bz-sctn::-webkit-scrollbar-button{width:0;height:0;display:none;}.bz-sctn::-webkit-scrollbar-corner{background-color:transparent;}.bz-modal-top-controls{position:relative;display:none;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;-webkit-box-pack:end;-webkit-justify-content:end;-moz-box-pack:end;-ms-flex-pack:end;justify-content:end;height:53px;max-width:96%;width:450px;}.bz-bg-close-button-outside .bz-modal-top-controls{display: -webkit-box;display: -webkit-flex;display: -moz-box;display: flex;}.bz-modal-bottom-controls{position:relative;display:none;-webkit-flex-shrink:9999;-ms-flex-negative:9999;flex-shrink:9999;min-height:0;height:53px;max-width:96%;width:450px;}.bz-bg-close-button-outside .bz-modal-bottom-controls{display: -webkit-box;display: -webkit-flex;display: -moz-box;display: flex;}body .bz-close-btn{fill:#000000;width:15px;height:15px;min-height:15px;background-color:#004C9700;border:0px solid;border-color:#BF1515;-webkit-border-radius:0px;-moz-border-radius:0px;border-radius:0px;}body .bz-modal-top-controls{height:53px;min-height:53px;width:95%;}body .bz-modal-bottom-controls{height:53px;min-height:53px;}body .bz-modal{border:0px solid;border-color:#E1F0FF;width:95%;-webkit-border-radius:4px;-moz-border-radius:4px;border-radius:4px;}.is9n .bz-background{background-color:#333333C0;}.ihi2fl .bz-background{background-color:#333333C0;}.ip5yc .bz-text{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';}.ip5yc .bz-title{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';}.ip5yc .bz-btn{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';}.ip5yc .bz-link{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';}.ip5yc .bz-page{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';}.ip5yc .bz_select--dropdown{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';}.ip5yc .bz_select--div{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';}.ip5yc .bz_native_select_container{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';}.ip5yc .bz-radio-group{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';}.bz-spacer{-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box;background-color:rgba(0,0,0,0);width:100%;height:20px;min-height:20px;border:none;display:block;padding:0;}#idu71z{background-color:#FFFFFF;height:13px;min-height:13px;}#ir1yei{-webkit-border-radius:20px;-moz-border-radius:20px;border-radius:20px;-webkit-background-size:cover;-moz-background-size:cover;-o-background-size:cover;}#i7u0of{width:100.00%;}#ippav9{padding:0;}.bz-html-code-block{-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box;background-color:inherit;width:100%;border:none;display:block;padding:0;}#ia2c4t{width:100.00%;}#ixcfwy{padding:13px 25px 13px 30px;background-color:#1677D8;border:2px solid;font-size:16px;align-self:center;}#iwtp1{width:100.00%;padding:5px 15px 5px 15px;}#ild8h{padding:0;}#its7j{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';text-align:start;font-size:10px;line-height:129%;font-weight:300;padding:5px 0px 0px 0px;}body .bz-text{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';text-align:start;}body .bz-title{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';text-align:start;}body .bz-btn{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';-webkit-align-self:start;-ms-flex-item-align:start;-ms-grid-row-align:start;align-self:start;}body .bz-link{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';}body .bz_select--dropdown{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';}body .bz_select--div{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';}body .bz_native_select_container{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';}body .bz-radio-group{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';-webkit-box-align:start;-webkit-align-items:start;-moz-box-align:start;-ms-flex-align:start;align-items:start;accent-color:#000000;--bz-DND-accent-color:#000000;}body .bz-img{-webkit-align-self:start;-ms-flex-item-align:start;-ms-grid-row-align:start;align-self:start;}.i3i4gg .bz-text{text-align:start;}.i3i4gg .bz-title{text-align:start;}.i3i4gg .bz-btn{-webkit-align-self:start;-ms-flex-item-align:start;-ms-grid-row-align:start;align-self:start;}.i3i4gg .bz-img{-webkit-align-self:start;-ms-flex-item-align:start;-ms-grid-row-align:start;align-self:start;}.i3i4gg .bz-radio-group{-webkit-box-align:start;-webkit-align-items:start;-moz-box-align:start;-ms-flex-align:start;align-items:start;}#ir19uk{padding:0;}body .bz-checkbox-group{accent-color:#000000;--bz-DND-accent-color:#000000;}@media (hover: hover){.bz-close-btn:hover svg{fill-opacity:0.8;}.bz-btn:hover{opacity:0.8;}}@-webkit-keyframes shake{0%{-webkit-transform:translate(0);transform:translate(0);}20%{-webkit-transform:translate(0.5em);transform:translate(0.5em);}40%{-webkit-transform:translate(-0.5em);transform:translate(-0.5em);}60%{-webkit-transform:translate(0.5em);transform:translate(0.5em);}80%{-webkit-transform:translate(-0.5em);transform:translate(-0.5em);}100%{-webkit-transform:translate(0);transform:translate(0);}}@-moz-keyframes shake{0%{-moz-transform:translate(0);transform:translate(0);}20%{-moz-transform:translate(0.5em);transform:translate(0.5em);}40%{-moz-transform:translate(-0.5em);transform:translate(-0.5em);}60%{-moz-transform:translate(0.5em);transform:translate(0.5em);}80%{-moz-transform:translate(-0.5em);transform:translate(-0.5em);}100%{-moz-transform:translate(0);transform:translate(0);}}@-o-keyframes shake{0%{-o-transform:translate(0);transform:translate(0);}20%{-o-transform:translate(0.5em);transform:translate(0.5em);}40%{-o-transform:translate(-0.5em);transform:translate(-0.5em);}60%{-o-transform:translate(0.5em);transform:translate(0.5em);}80%{-o-transform:translate(-0.5em);transform:translate(-0.5em);}100%{-o-transform:translate(0);transform:translate(0);}}@keyframes shake{0%{-webkit-transform:translate(0);-moz-transform:translate(0);-o-transform:translate(0);transform:translate(0);}20%{-webkit-transform:translate(0.5em);-moz-transform:translate(0.5em);-o-transform:translate(0.5em);transform:translate(0.5em);}40%{-webkit-transform:translate(-0.5em);-moz-transform:translate(-0.5em);-o-transform:translate(-0.5em);transform:translate(-0.5em);}60%{-webkit-transform:translate(0.5em);-moz-transform:translate(0.5em);-o-transform:translate(0.5em);transform:translate(0.5em);}80%{-webkit-transform:translate(-0.5em);-moz-transform:translate(-0.5em);-o-transform:translate(-0.5em);transform:translate(-0.5em);}100%{-webkit-transform:translate(0);-moz-transform:translate(0);-o-transform:translate(0);transform:translate(0);}}@font-face{font-family:'Inter-VariableFont_opsz,wght.ttf:67d3575f212260008407273b';src:url("https://braze-images.com/appboy/communication/assets/font_assets/files/67d3575f212260008407273b/original.ttf?1741903711");}@media (max-height: 750px) and (orientation: portrait){body .bz-page > .bz-background-modal-fullscreen.bz-background{padding-top:0;padding-bottom:0;}.bz-modal{max-width:calc(100% - 30px);max-height:100%;}body .bz-modal.bz-modal-fullscreen{--sat:env(safe-area-inset-top);--sar:env(safe-area-inset-right);--sab:env(safe-area-inset-bottom);--sal:env(safe-area-inset-left);top:0;right:0;bottom:0;left:0;height:100%;width:100%;max-height:none;max-width:100%;-webkit-border-radius:0;-moz-border-radius:0;border-radius:0;}.bz-background-modal-fullscreen.bz-bg-close-button-outside .bz-modal > .bz-close-btn{display:block;}.bz-modal-top-controls{max-width:calc(100% - 30px);}.bz-background-modal-fullscreen .bz-modal-top-controls{display:none;}.bz-modal-bottom-controls{max-width:calc(100% - 30px);}.bz-background-modal-fullscreen .bz-modal-bottom-controls{display:none;}}@media (max-height: 750px) and (orientation: landscape){.bz-modal{max-width:calc(100% - 30px);max-height:100%;}.bz-modal-top-controls{max-width:calc(100% - 30px);}.bz-modal-bottom-controls{max-width:calc(100% - 30px);}}@media (max-width: 600px) and (orientation: portrait){body .bz-page > .bz-background-modal-fullscreen.bz-background{padding-top:0;padding-bottom:0;}.bz-modal{max-width:calc(100% - 30px);max-height:100%;}body .bz-modal.bz-modal-fullscreen{--sat:env(safe-area-inset-top);--sar:env(safe-area-inset-right);--sab:env(safe-area-inset-bottom);--sal:env(safe-area-inset-left);top:0;right:0;bottom:0;left:0;height:100%;width:100%;max-height:none;max-width:100%;-webkit-border-radius:0;-moz-border-radius:0;border-radius:0;}.bz-background-modal-fullscreen.bz-bg-close-button-outside .bz-modal > .bz-close-btn{display:block;}.bz-modal-top-controls{max-width:calc(100% - 30px);}.bz-background-modal-fullscreen .bz-modal-top-controls{display:none;}.bz-modal-bottom-controls{max-width:calc(100% - 30px);}.bz-background-modal-fullscreen .bz-modal-bottom-controls{display:none;}}@media (max-height: 600px) and (orientation: landscape){body .bz-page > .bz-background-modal-fullscreen.bz-background{padding-top:0;padding-bottom:0;}body .bz-modal.bz-modal-fullscreen{--sat:env(safe-area-inset-top);--sar:env(safe-area-inset-right);--sab:env(safe-area-inset-bottom);--sal:env(safe-area-inset-left);top:0;right:0;bottom:0;left:0;height:100%;width:100%;max-height:none;max-width:100%;-webkit-border-radius:0;-moz-border-radius:0;border-radius:0;}.bz-background-modal-fullscreen.bz-bg-close-button-outside .bz-modal > .bz-close-btn{display:block;}.bz-background-modal-fullscreen .bz-modal-top-controls{display:none;}.bz-background-modal-fullscreen .bz-modal-bottom-controls{display:none;}}@media (max-width: 600px){.bz-row.constrained-content-width{max-width:100vw;}}</style>
+  </head>
+  <body>
+    <div id="id92g" class="trait-handler"></div>
+    <div id="i3i4gg" class="i3i4gg bz-page active" page-id="PJsM7Tl2rJw8ouaYi"><div id="iov3sn" class="bz-background"><div class="bz-modal-bottom-controls"></div><div role="dialog" aria-modal="true" data-form-id="default-form" aria-label="Container" data-modal-styles-new="true" id="ir1yei" class="bz-modal"><div class="bz-pin-row-section bz-pin-row-top-section"></div><div class="bz-sctn"><div id="ippav9" hide-on="none" class="bz-row"><div id="i7u0of" class="bz-column"><div id="i3193f" class="bz-html-code-block"><!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Mi Meta</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap');
+
+  /* ============================================================
+     CONFIGURA EL TAMAÑO AQUÍ
+     Cambia --calc-max-width y --calc-width a tu gusto
+  ============================================================ */
+  :root {
+    --calc-max-width: 450px;   /* ancho máximo del widget */
+    --calc-width: 100%;        /* ancho base (usa % para responsivo) */
+    
+    --red: #004c97;
+    --red-dark: #004c97;
+    --border: #dde1e7;
+    --bg-light: #f5f7f9;
+    --text: #1a1a1a;
+    --text-muted: #666;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+     background:rgba(0,0,0,0.65);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:90vh;
+    
+    
+  
+  }
+  .close-btn{
+  background:transparent;
+  border:none;
+  color:rgba(255,255,255,0.8);
+  font-size:18px;
+  cursor:pointer;
+  line-height:1;
+  position: absolute;
+  padding-left: 370px;
+ padding-bottom: 1px;
+  font-weight:700;
+}
+
+  .calc-wrap {
+    background:#ffffff;
+    max-width: var(--calc-max-width);
+    width: var(--calc-width);
+  
+    overflow:hidden;
+    
+   
+  }
+
+  /* HEADER */
+ .calc-header { padding:25px 16px 12px; background-image: url(https://braze-images.com/appboy/communication/assets/image_assets/images/69fe0e83be5f33008359d484/original.png?1778257538); background-size: cover;background-position: center;background-repeat: no-repeat;}
+  .calc-logo { display:flex; align-items:center;  margin-bottom:10px;  }
+  .calc-logo span { color:white; font-size:16px; font-weight:700; letter-spacing:0.3px; }
+  .calc-title { color:white; font-size:20px; font-weight:700; font-family: 'Inter', sans-serif; line-height:1.2; text-align: left;width: 60%;}
+  .calc-subtitle { color:rgba(255,255,255,0.85); font-size:12px; margin-top:4px; text-align: left;}
+  .tab-bar { display:flex; background:rgba(0,0,0,0.15); border-radius:10px; margin-top:12px; padding:3px; gap:3px; }
+  .tab { flex:1; padding:7px 6px; background:transparent; border:none; border-radius:8px; color:rgba(255,255,255,0.7); font-size:12px; font-weight:600; font-family: 'Inter', sans-serif; cursor:pointer; transition:all 0.2s; text-align:center; }
+  .tab.active { background:white; color:var(--red); }
+
+  /* BODY */
+  .calc-body { padding:16px 20px; }
+  .panel { display:none; }
+  .panel.active { display:block; }
+
+
+.field-group--2col{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px; /* row-gap col-gap */
+  align-items: start;
+}
+
+.field-group--2col .field{
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 520px){
+  .field-group--2col{
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+
+  .field-group { margin-bottom:10px; }
+  .field-label { font-size:16px; font-weight:700; color:var(--text-muted);   margin-bottom:5px; font-family: 'Inter', sans-serif; color: #576175; }
+  .optional-label { font-size:11px; color:#576175; font-weight:2000; text-transform:none; margin-left:4px; }
+  .field-input-wrap { position:relative; }
+  .field-prefix { position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:14px; }
+  .field-input { width:100%; border:1.5px solid var(--border); border-radius:8px; padding:9px 10px 9px 26px; font-size:15px; font-family: 'Inter', sans-serif; color:var(--text); background:#fff; outline:none; transition:border-color 0.2s; }
+  .field-input:focus { border-color:var(--red); }
+  .field-select { width:100%; border:1.5px solid var(--border); border-radius:8px; padding:9px 10px; font-size:14px; font-family: 'Inter', sans-serif; color:var(--text); outline:none; appearance:none; cursor:pointer; transition:border-color 0.2s; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; }
+  .field-select:focus { border-color:var(--red); }
+  .rate-pill { display:inline-flex; align-items:center; gap:6px; background:#fff5f5; border:1px solid #ffc5c5; border-radius:6px; padding:4px 10px; margin-top:5px; }
+  .rate-dot { width:6px; height:6px; background:var(--red); border-radius:50%; flex-shrink:0; }
+  .rate-txt { font-size:11px; color:#004c97; font-weight:600; }
+  .divider { height:1px; background:var(--border); margin:14px 0; }
+
+  /* RESULTS — filas opcionales: se pueden borrar del HTML sin romper el JS */
+  .result-rows { background:var(--bg-light); border-radius:10px; overflow:hidden; border:1px solid var(--border); }
+  .result-row { display:flex; justify-content:space-between; align-items:center; padding:9px 13px; }
+  .result-row + .result-row { border-top:1px solid var(--border); }
+  .result-lbl { font-size:12px; color:var(--text-muted); }
+  .result-val { font-size:13px; font-weight:600; color:var(--text); }
+
+  /* Panel Mensual: summary cards — también opcionales */
+  .summary-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
+  .s-card { background:var(--bg-light); border-radius:10px; padding:12px 14px; border:1px solid var(--border); }
+  .s-card-label { font-size:10px; color:var(--text-muted); font-weight:600; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:3px; }
+  .s-card-val { font-size:17px; font-weight:700; color:var(--text); font-family: 'Inter', sans-serif; }
+
+  .warn-box { display:none; background:#fff8e1; border:1px solid #ffe082; border-radius:8px; padding:7px 11px; margin-top:8px; font-size:11px; color:#7a5c00; line-height:1.5; }
+  .total-box { background:white; border:2px solid var(--red); border-radius:12px; padding:11px 16px; margin-top:10px; display:flex; justify-content:space-between; align-items:center; }
+  .total-lbl { font-size:16px; font-weight:700; color:var(--red);  letter-spacing:0.3px; }
+  .total-val { font-size:24px; font-weight:700; color:var(--red); font-family: 'Inter', sans-serif; }
+
+  /* CTA */
+  .cta-btn { width:100%; margin-top:14px; padding:12px; background:#0067CC; color:white; border:none; border-radius:10px; font-size:15px; font-weight:700; font-family: 'Inter', sans-serif; cursor:pointer; letter-spacing:0.3px; transition:background 0.2s, transform 0.1s; }
+  .cta-btn:hover { background:var(--red-dark); }
+  .cta-btn:active { transform:scale(0.99); }
+  .disclaimer { font-size:10px; color:#576175; text-align:justify; margin-top:10px; line-height:1; padding:0 4px; }
+
+
+  
+</style>
+</head>
+<body>
+<div class="calc-wrap">
+  
+  
+  <div class="calc-header">
+ 
+
+      
+      <button class="close-btn" onclick="appboyBridge.closeMessage()">✕</button>
+
+      
+  
+    
+    
+  
+    <div class="calc-title">¿Cuánto deseas ahorrar para lograr tu meta?</div>
+
+    <div class="tab-bar">
+      <button class="tab active" onclick="switchTab('meta')">Meta Definida</button>
+      <button class="tab" onclick="switchTab('mensual')">Ahorro Mensual</button>
+    </div>
+  </div>
+
+  <div class="calc-body">
+
+    <!-- =====================================================
+         PANEL: META DEFINIDA
+         Puedes eliminar cualquier .result-row sin romper los cálculos.
+    ====================================================== -->
+
+  
+
+
+
+
+
+
+
+
+
+
+    <div class="panel active" id="panel-meta">
+       <div class="field-group field-group--2col">
+
+    <div class="field">
+      <div class="field-label">Meta de ahorro</div>
+      <div class="field-input-wrap">
+        <span class="field-prefix">$</span>
+        <input class="field-input" type="number" id="m-goal"
+               placeholder="5,000.00" value="6000" min="100" step="100"
+               oninput="runMeta()">
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">Plazo</div>
+      <select class="field-select" id="m-term" onchange="runMeta()">
+        <option value="1m">1 mes</option>
+        <option value="3m">3 meses</option>
+        <option value="6m">6 meses</option>
+        <option value="9m">9 meses</option>
+        <option value="1y">1 año</option>
+        <option value="2y">2 años</option>
+        <option value="3y">3 años</option>
+        <option value="5y" selected>5 años</option>
+      </select>
+    </div>
+
+  </div>
+      <div class="field-group">
+        <div class="field-label">Depósito inicial <span class="optional-label">(opcional)</span></div>
+        <div class="field-input-wrap">
+          <span class="field-prefix">$</span>
+          <input class="field-input" type="number" id="m-initial" placeholder="0.00" value="100" min="0" step="100" oninput="runMeta()">
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <!--
+        FILAS OPCIONALES — puedes borrar cualquier result-row sin dañar los cálculos.
+      -->
+      <div class="result-rows">
+       
+        
+        <div class="result-row"><span class="result-lbl">Intereses ganados</span><span class="result-val" id="m-int">$0.00</span></div>
+      </div>
+      <div id="m-warn" class="warn-box"></div>
+      <div class="total-box"><span class="total-lbl">Ahorro mensual </span><span class="total-val" id="m-monthly-highlight">$0.00</span></div>
+    </div>
+
+    <!-- =====================================================
+         PANEL: AHORRO MENSUAL
+         Puedes eliminar cualquier .result-row o .s-card sin romper los cálculos.
+         Interés: compuesto mensual sobre aportes acumulados (fórmula FV de anualidad).
+    ====================================================== -->
+    <div class="panel" id="panel-mensual">
+      <div class="field-group">
+        <div class="field-label">Ahorro mensual</div>
+        <div class="field-input-wrap">
+          <span class="field-prefix">$</span>
+          <input class="field-input" type="number" id="n-monthly" placeholder="200.00" value="30" min="1" step="10" oninput="runMensual()">
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Plazo</div>
+        <select class="field-select" id="n-term" onchange="runMensual()">
+          <option value="1m">1 mes</option>
+          <option value="3m">3 meses</option>
+          <option value="6m" >6 meses</option>
+          <option value="9m">9 meses</option>
+          <option value="1y"selected>1 año</option>
+          <option value="2y">2 años</option>
+          <option value="3y">3 años</option>
+          <option value="5y">5 años</option>
+        </select>
+    
+      </div>
+      <div class="field-group">
+        <div class="field-label">Depósito inicial <span class="optional-label">(opcional)</span></div>
+        <div class="field-input-wrap">
+          <span class="field-prefix">$</span>
+          <input class="field-input" type="number" id="n-initial" placeholder="0.00" value="20" min="0" step="100" oninput="runMensual()">
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <!--
+        CARDS OPCIONALES — puedes borrar el .summary-grid completo o alguna .s-card.
+      -->
+      
+
+      <!--
+        FILAS OPCIONALES — puedes borrar cualquier result-row sin dañar los cálculos.
+      -->
+      
+
+        <div class="result-rows">
+      
+        <div class="result-row"><span class="result-lbl">Intereses ganados</span><span class="result-val" id="n-int">$0.00</span></div>
+     
+       </div>
+
+
+      <div id="n-warn" class="warn-box"></div>
+      <div class="total-box"><span class="total-lbl">Meta alcanzada</span><span class="total-val" id="n-total">$0.00</span></div>
+    </div>
+
+  
+  </div>
+</div>
+
+<script>
+  /* ============================================================
+     TASAS OFICIALES — Banco General, Cuenta Mi Meta
+     Fuente: bgeneral.com/tasas-comisiones-recargos
+  ============================================================ */
+  var RATES  = { '1m':0.03, '3m':0.03, '6m':0.03, '9m':0.03, '1y':0.035, '2y':0.0375, '3y':0.0375, '5y':0.0375 };
+  var MONTHS = { '1m':1,    '3m':3,    '6m':6,    '9m':9,    '1y':12,    '2y':24,     '3y':36,     '5y':60    };
+
+  /* ============================================================
+     HELPER: actualiza un elemento por ID solo si existe en el DOM.
+     Esto permite borrar cualquier result-row sin que el JS falle.
+  ============================================================ */
+  function setVal(id, text) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  /* ============================================================
+     INTERÉS ESCALONADO (interés simple sobre monto fijo).
+     Usado para el depósito inicial y para el panel Meta Definida.
+     Tramos según tabla oficial Banco General.
+  ============================================================ */
+  function tieredSimple(saldo, baseRate, months) {
+    if (saldo <= 99.99) return 0;
+    var y = months / 12;
+    var interes = 0;
+    // Tramo 1: $100 a $100,000 — tasa del plazo
+    var t1 = Math.min(saldo, 100000) - 100;
+    if (t1 > 0) interes += t1 * baseRate * y;
+    // Tramo 2: $100,001 a $1,000,000 — 1.00%
+    var t2 = Math.min(saldo, 1000000) - 100000;
+    if (t2 > 0) interes += t2 * 0.01 * y;
+    // Tramo 3: más de $1,000,000 — 2.50%
+    var t3 = saldo - 1000000;
+    if (t3 > 0) interes += t3 * 0.025 * y;
+    return interes;
+  }
+
+  /* ============================================================
+     INTERÉS COMPUESTO sobre aportes mensuales — Fórmula FV anualidad.
+     Simula aportes al inicio de cada mes con capitalización mensual.
+     FV = PMT × [ ((1+r)^n - 1) / r ] × (1+r)
+     Donde r = tasa mensual, n = número de meses.
+  ============================================================ */
+  function compoundAnnuity(pmt, annualRate, months) {
+    if (pmt <= 0 || months <= 0) return 0;
+    var r = annualRate / 12;          // tasa mensual
+    if (r === 0) return pmt * months; // caso tasa 0
+    // FV de anualidad anticipada (depósito al inicio de cada mes)
+    var fv = pmt * ((Math.pow(1 + r, months) - 1) / r) * (1 + r);
+    return fv;
+  }
+
+  /* ============================================================
+     INTERÉS COMPUESTO sobre el depósito inicial — capitalización mensual.
+     FV = PV × (1 + r/12)^n  → Interés = FV - PV
+  ============================================================ */
+  function compoundInitial(pv, annualRate, months) {
+    if (pv <= 99.99) return 0;
+    var r = annualRate / 12;
+    return pv * (Math.pow(1 + r, months) - 1);
+  }
+
+  function fmt(n) {
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 });
+  }
+
+  /* ============================================================
+     TAB SWITCH
+  ============================================================ */
+  function switchTab(t) {
+    document.querySelectorAll('.tab').forEach(function(b){ b.classList.remove('active'); });
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+    if (t === 'meta') {
+      document.querySelectorAll('.tab')[0].classList.add('active');
+      document.getElementById('panel-meta').classList.add('active');
+    } else {
+      document.querySelectorAll('.tab')[1].classList.add('active');
+      document.getElementById('panel-mensual').classList.add('active');
+    }
+  }
+
+  /* ============================================================
+     PANEL: META DEFINIDA
+     Lógica: el usuario fija la meta ($) y el plazo.
+     Calcula cuánto debe ahorrar por mes para llegar a esa meta,
+     descontando la contribución del depósito inicial con interés compuesto.
+
+     • Depósito inicial → interés compuesto (capitalización mensual)
+     • Aportes mensuales → se restan de la meta restante;
+       el ahorro mensual necesario se deriva de la FV de anualidad.
+  ============================================================ */
+  function runMeta() {
+    var goal    = parseFloat(document.getElementById('m-goal').value)    || 0;
+    var initial = parseFloat(document.getElementById('m-initial').value) || 0;
+    var term    = document.getElementById('m-term').value;
+    var months  = MONTHS[term];
+    var rate    = RATES[term];
+    var warnEl  = document.getElementById('m-warn');
+
+    setVal('m-rate', 'Tasa: ' + (rate * 100).toFixed(2) + '% (hasta $100,000)');
+    if (warnEl) warnEl.style.display = 'none';
+
+    // Valor futuro del depósito inicial con interés compuesto mensual
+    var initialFV       = initial > 99.99
+                          ? initial * Math.pow(1 + rate / 12, months)
+                          : initial;
+    var initialInterest = initialFV - initial;
+
+    // ¿El depósito inicial ya cubre la meta?
+    if (initial > 0 && initialFV >= goal) {
+      if (warnEl) { warnEl.style.display = 'block'; warnEl.textContent = '¡Tu depósito inicial ya cubre tu meta con los intereses generados!'; }
+      setVal('m-monthly',           fmt(0));
+      setVal('m-monthly-highlight', fmt(0));
+      setVal('m-dep',               fmt(initial));
+      setVal('m-int',               fmt(initialInterest));
+      setVal('m-total',             fmt(initialFV));
+      return;
+    }
+
+    // Meta restante a cubrir con aportes mensuales
+    var remaining = goal - initialFV;
+
+    // Despejamos PMT de FV anualidad anticipada:
+    // remaining = PMT × [((1+r)^n - 1) / r] × (1+r)
+    var r = rate / 12;
+    var monthly = 0;
+    if (r > 0 && months > 0) {
+      monthly = remaining / (((Math.pow(1 + r, months) - 1) / r) * (1 + r));
+    } else if (months > 0) {
+      monthly = remaining / months;
+    }
+
+    // Valor futuro real de los aportes calculados
+    var monthlyFV       = compoundAnnuity(monthly, rate, months);
+    var monthlyDeposits = monthly * months;
+    var monthlyInterest = monthlyFV - monthlyDeposits;
+
+    var totalDeposited  = initial + monthlyDeposits;
+    var totalInterest   = initialInterest + monthlyInterest;
+    var grandTotal      = initialFV + monthlyFV;
+
+    if (goal > 100000 && warnEl) {
+      warnEl.style.display = 'block';
+      warnEl.textContent   = 'Tu meta supera $100,000. Para saldos sobre $100K aplica tasa escalonada del banco.';
+    }
+
+    setVal('m-monthly',           fmt(monthly));
+    setVal('m-monthly-highlight', fmt(monthly));
+    setVal('m-dep',               fmt(totalDeposited));
+    setVal('m-int',               fmt(totalInterest));
+    setVal('m-total',             fmt(grandTotal));
+  }
+
+  /* ============================================================
+     PANEL: AHORRO MENSUAL
+     Lógica: el usuario fija cuánto ahorra por mes y el plazo.
+     Calcula el valor futuro total usando interés compuesto.
+
+     • Depósito inicial → FV con capitalización mensual
+     • Aportes mensuales → FV de anualidad anticipada (compuesto mensual)
+  ============================================================ */
+  function runMensual() {
+    var monthly = parseFloat(document.getElementById('n-monthly').value) || 0;
+    var initial = parseFloat(document.getElementById('n-initial').value) || 0;
+    var term    = document.getElementById('n-term').value;
+    var months  = MONTHS[term];
+    var rate    = RATES[term];
+    var warnEl  = document.getElementById('n-warn');
+
+    setVal('n-rate', 'Tasa: ' + (rate * 100).toFixed(2) + '% (hasta $100,000)');
+    if (warnEl) warnEl.style.display = 'none';
+
+    // Depósito inicial con capitalización mensual
+    var initialFV       = initial > 99.99
+                          ? initial * Math.pow(1 + rate / 12, months)
+                          : initial;
+    var initialInterest = initialFV - initial;
+
+    // Aportes mensuales con interés compuesto (FV anualidad anticipada)
+    var monthlyFV       = compoundAnnuity(monthly, rate, months);
+    var monthlyDeposits = monthly * months;
+    var monthlyInterest = monthlyFV - monthlyDeposits;
+
+    var totalDeposited  = initial + monthlyDeposits;
+    var totalInterest   = initialInterest + monthlyInterest;
+    var grandTotal      = initialFV + monthlyFV;
+
+    if (totalDeposited < 100 && warnEl) {
+      warnEl.style.display = 'block';
+      warnEl.textContent   = 'El saldo mínimo para ganar intereses es $100.00.';
+    } else if (totalDeposited > 100000 && warnEl) {
+      warnEl.style.display = 'block';
+      warnEl.textContent   = 'Tu saldo supera $100,000. Para saldos sobre $100K aplica tasa escalonada del banco.';
+    }
+
+    setVal('n-dep',           fmt(totalDeposited));
+    setVal('n-int',           fmt(totalInterest));
+    setVal('n-init-total',    fmt(initialFV));
+    setVal('n-monthly-total', fmt(monthlyFV));
+    setVal('n-total',         fmt(grandTotal));
+  }
+
+  function handleCTA() {
+    if (typeof brazeBridge !== 'undefined') { brazeBridge.logClick('0'); }
+    window.location.href = 'bgeneralprod://personal/request/products/accounts';
+  }
+
+  runMeta();
+  runMensual();
+</script>
+</body>
+</html></div></div></div><div id="ir19uk" hide-on="none" class="bz-row"><div id="ia2c4t" class="bz-column"><button type="button" id="ixcfwy" data-use-webview="false" href="#" hide-on="none" class="bz-btn">Abre tu cuenta aqui</button></div></div><div id="ild8h" hide-on="none" class="bz-row"><div id="iwtp1" class="bz-column"><div role="paragraph" id="its7j" hide-on="none" class="bz-text">El cálculo aquí reflejado constituye únicamente una referencia y no representa ningún compromiso ni obligación por parte de Banco General, S.A. Los resultados son aproximados, Todo producto está sujeto a evaluación y al cumplimiento de las políticas del banco.</div></div></div></div><div class="bz-pin-row-section bz-pin-row-bottom-section"><div id="idu71z" class="bz-spacer"></div></div><button type="button" aria-label="Close Message" tabIndex="1" id="iqksv7" class="bz-close-btn"><svg><svg viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg">
+  <path d="M15 1.5L13.5 0l-6 6-6-6L0 1.5l6 6-6 6L1.5 15l6-6 6 6 1.5-1.5-6-6 6-6z" />
+</svg></svg></button></div><div class="bz-modal-top-controls"><button type="button" aria-label="Close Message" tabIndex="1" id="i00cok" class="bz-close-btn"><svg><svg viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg">
+  <path d="M15 1.5L13.5 0l-6 6-6-6L0 1.5l6 6-6 6L1.5 15l6-6 6 6 1.5-1.5-6-6 6-6z" />
+</svg></svg></button></div></div></div>
+    <script id="trait-handler-script">var items = document.querySelectorAll('#id92g');
+          for (var i = 0, len = items.length; i < len; i++) {
+            (function(){
+var e=function(){for(var e=[".bz-banner",".bz-page.active",".bz-modal","body"],t=0;t<e.length;t++){var n=document.querySelector(e[t]);if(n)return n}},t=new Map;t.set("default",function(e){return{highlightElement:e,value:e instanceof HTMLInputElement||e instanceof HTMLSelectElement?e.value:e.textContent}}),t.set("phone-capture",function(e){var t,n=e.querySelector("[id^='countryCode']").getAttribute("data-selected-option");try{t=JSON.parse(n).value.match(/\+\d+/g)[0]}catch(e){t=""}var r=e.querySelector("[id^='phoneNumber']"),a=r.value;return{highlightElement:r,value:a?t+a:"",countryCode:t,phoneNumber:a}}),t.set("email-capture",function(e){var t=e.querySelector("input[type=email]"),n=t.value;return{highlightElement:t,value:n}}),t.set("dropdown",function(e){var t=e.querySelector("select").value;return{highlightElement:e.querySelector(".bz_native_select_container"),value:t}}),t.set("checkbox",function(e){var t=e.querySelector("input[type=checkbox]"),n=t.checked;return{highlightElement:t,value:n}}),t.set("radiogroup",function(e){var t=e.querySelector("input[type='radio']:checked");return{highlightElement:e,value:t?t.value:null}}),t.set("input-field",function(e){var t=e.querySelector("input[data-validate-html-type=input-field]");return{highlightElement:t,value:t.value}}),t.set("checkboxgroup",function(e){var t=Array.from(e.querySelectorAll("input[type='checkbox']:checked")).map(function(e){return e.value});return{highlightElement:e,value:t.length>0?t:null}}),t.set("long-text",function(e){var t,n=e.querySelector("textarea");return{highlightElement:e,value:null!=(t=null==n?void 0:n.value)?t:""}});var n=new Map;n.set("default",function(e){return""!==e.textContent}),n.set("phone-capture",function(e){var n=t.get("phone-capture")(e),r=n.countryCode,a=n.phoneNumber;return r&&a&&/^[0-9 .\\(\\)\\+\\-]+$/.test(r+a)}),n.set("email-capture",function(e){var n=t.get("email-capture")(e).value;return/^.+@.+\..+$/.test(n)}),n.set("dropdown",function(){return!0}),n.set("checkbox",function(){return!0}),n.set("radiogroup",function(e){return null!==t.get("radiogroup")(e).value}),n.set("input-field",function(){return!0}),n.set("checkboxgroup",function(e){var n=t.get("checkboxgroup")(e).value,r=e.getAttribute("data-input-min-selections"),a=e.getAttribute("data-input-max-selections");return!(r&&Number(r)>n.length||a&&Number(a)<n.length)}),n.set("long-text",function(e){var t=e.querySelector("textarea");if(!t)return!0;var n=t.value,r=t.getAttribute("minlength"),a=t.getAttribute("maxlength");return!n||!(r&&n.length<Number(r)||a&&n.length>Number(a))});var r={getMessageExtras:function(){},getTrackingInfo:function(){var e;return null==(e=window.bzMetadata)?void 0:e.trackingInfo},getSurveySessionId:function(){if(window.bzMetadata.surveySessionId)return window.bzMetadata.surveySessionId;var e=crypto.randomUUID();return window.bzMetadata.surveySessionId=e,e}},a=function(e){var t=window.htmlEventTraitHandler.expressionHelper.evalExpression(e),n=document.getElementById(t),r=document.querySelector('[data-form-id="'.concat(t,'"]'));return null!=n?n:r},i=function(e){return"string"==typeof e?e:window.htmlEventTraitHandler.expressionHelper.buildExpressionCallback(e)()};window.bzMetadata.surveyResponses||(window.bzMetadata.surveyResponses={}),window.htmlEventTraitHandler={addEventListenerByEventTrait:function(e,t){switch(t.trigger.type){case window.htmlEventTraitHandler.triggerTypes.HTML_EVENT_CLICK:case window.htmlEventTraitHandler.triggerTypes.HTML_EVENT_MOUSEOUT:case window.htmlEventTraitHandler.triggerTypes.HTML_EVENT_MOUSEOVER:case window.htmlEventTraitHandler.triggerTypes.HTML_EVENT_MOUSE_FOCUS:e.addEventListener(t.trigger.type,function(n){t.trigger.type===window.htmlEventTraitHandler.triggerTypes.HTML_EVENT_CLICK&&(e.setAttribute("disabled","disabled"),e.style.pointerEvents="none"),window.htmlEventTraitHandler.buildHtmlEventListenerCallback(t)(),n.stopPropagation(),t.trigger.type===window.htmlEventTraitHandler.triggerTypes.HTML_EVENT_CLICK&&(e.removeAttribute("disabled"),e.style.pointerEvents="auto")})}},addEventListenerByEventTraits:function(e,t){if(e&&t&&t.length)return t.map(function(t){return window.htmlEventTraitHandler.addEventListenerByEventTrait(e,t)})},brazeEventTypes:{CLOSE_MESSAGE:"CLOSE_MESSAGE",LOG_CLICK:"LOG_CLICK",LOG_CUSTOM_EVENT:"LOG_CUSTOM_EVENT",SET_COUNTRY:"SET_COUNTRY",SET_EMAIL:"SET_EMAIL",SET_FIRST_NAME:"SET_FIRST_NAME",SET_LAST_NAME:"SET_LAST_NAME",SET_PHONE_NUMBER:"SET_PHONE_NUMBER",SET_CUSTOM_USER_ATTRIBUTE:"SET_CUSTOM_USER_ATTRIBUTE",INCREMENT_CUSTOM_USER_ATTRIBUTE:"INCREMENT_CUSTOM_USER_ATTRIBUTE",REMOVE_FROM_CUSTOM_ATTRIBUTE_ARRAY:"REMOVE_FROM_CUSTOM_ATTRIBUTE_ARRAY",ADD_TO_CUSTOM_ATTRIBUTE_ARRAY:"ADD_TO_CUSTOM_ATTRIBUTE_ARRAY",SUBMIT_FORM:"SUBMIT_FORM",ADD_TO_SUBSCRIPTION_GROUP:"ADD_TO_SUBSCRIPTION_GROUP",REMOVE_FROM_SUBSCRIPTION_GROUP:"REMOVE_FROM_SUBSCRIPTION_GROUP",SHOW_FEED:"SHOW_FEED",REDIRECT:"REDIRECT",GO_TO_PAGE:"GO_TO_PAGE",REQUEST_IMMEDIATE_DATA_FLUSH:"REQUEST_IMMEDIATE_DATA_FLUSH",REQUEST_PUSH_PERMISSION:"REQUEST_PUSH_PERMISSION",LOG_SURVEY_RESPONSE:"LOG_SURVEY_RESPONSE"},getHTMLElementByExpression:a,buildHtmlEventListenerCallback:function(e){return function(){var t=!0;e.expression&&(t=e.expression.every(function(e){return window.htmlEventTraitHandler.expressionHelper.evalExpression(e)})),t&&window.htmlEventTraitHandler.brazeEventHelper.evalBrazeEventCallbacks(e.brazeEvents)}},expressionTypes:{LITERAL_VALUE:"LITERAL_VALUE",VALIDATE_FORM:"VALIDATE_FORM",LIQUID_INPUT:"LIQUID_INPUT",FETCH_HTML_VALUE:"FETCH_HTML_VALUE",VALIDATE_HTML_VALUE:"VALIDATE_HTML_VALUE",AND:"AND",BLANK:"BLANK",IS_NUMERIC:"IS_NUMERIC",NOT:"NOT",RANGE:"RANGE",TRUTHY:"TRUTHY"},triggerTypes:{HTML_EVENT_CLICK:"click",HTML_EVENT_MOUSEOVER:"mouseover",HTML_EVENT_MOUSEOUT:"mouseout",HTML_EVENT_MOUSE_FOCUS:"focus"},metadataHelpers:r,fetchHTMLPropertiesHelper:t,validateHtmlValueHelper:n,brazeEventHelper:{evalBrazeEventCallbacks:function(e){window.htmlEventTraitHandler.brazeEventHelper.buildBrazeEventsCallbacks(e).forEach(function(e){e()})},buildBrazeEventsCallbacks:function(e){return e.map(function(e){return window.htmlEventTraitHandler.brazeEventHelper.buildBrazeEventCallBack(e)})},buildBrazeEventCallBack:function(e){switch(e.eventType){case window.htmlEventTraitHandler.brazeEventTypes.SET_FIRST_NAME:return window.htmlEventTraitHandler.brazeEventHelper.buildSetFirstNameCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.SET_LAST_NAME:return window.htmlEventTraitHandler.brazeEventHelper.buildSetLastNameCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.CLOSE_MESSAGE:return window.htmlEventTraitHandler.brazeEventHelper.buildCloseMessageCallback();case window.htmlEventTraitHandler.brazeEventTypes.LOG_CUSTOM_EVENT:return window.htmlEventTraitHandler.brazeEventHelper.buildLogCustomEventCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.REDIRECT:return window.htmlEventTraitHandler.brazeEventHelper.buildRedirectCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.GO_TO_PAGE:return window.htmlEventTraitHandler.brazeEventHelper.buildGoToPageCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.LOG_CLICK:return window.htmlEventTraitHandler.brazeEventHelper.buildLogClickCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.REQUEST_IMMEDIATE_DATA_FLUSH:return window.htmlEventTraitHandler.brazeEventHelper.buildImmediateDataFlushCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.SET_PHONE_NUMBER:return window.htmlEventTraitHandler.brazeEventHelper.buildSetPhoneNumberCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.SET_EMAIL:return window.htmlEventTraitHandler.brazeEventHelper.buildSetEmailCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.SUBMIT_FORM:return window.htmlEventTraitHandler.brazeEventHelper.buildSubmitFormDataCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.ADD_TO_SUBSCRIPTION_GROUP:return window.htmlEventTraitHandler.brazeEventHelper.buildAddToSubscriptionGroupCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.REMOVE_FROM_SUBSCRIPTION_GROUP:return window.htmlEventTraitHandler.brazeEventHelper.buildRemoveFromSubscriptionGroupCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.REQUEST_PUSH_PERMISSION:return window.htmlEventTraitHandler.brazeEventHelper.buildRequestPushPermissionCallback();case window.htmlEventTraitHandler.brazeEventTypes.SET_CUSTOM_USER_ATTRIBUTE:return window.htmlEventTraitHandler.brazeEventHelper.buildSetCustomUserAttributeCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.ADD_TO_CUSTOM_ATTRIBUTE_ARRAY:return window.htmlEventTraitHandler.brazeEventHelper.buildAddToCustomAttributeArrayCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.REMOVE_FROM_CUSTOM_ATTRIBUTE_ARRAY:return window.htmlEventTraitHandler.brazeEventHelper.buildRemoveFromCustomAttributeArrayCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.INCREMENT_CUSTOM_USER_ATTRIBUTE:return window.htmlEventTraitHandler.brazeEventHelper.buildIncrementCustomUserAttributeCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.LOG_SURVEY_RESPONSE:return window.htmlEventTraitHandler.brazeEventHelper.buildLogSurveyResponseCallback(e);case window.htmlEventTraitHandler.brazeEventTypes.SET_COUNTRY:case window.htmlEventTraitHandler.brazeEventTypes.SHOW_FEED:default:return function(){return null}}},buildCloseMessageCallback:function(){return function(){window.appboyBridge.closeMessage()}},buildLogCustomEventCallback:function(e){return function(){var t=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.value);e.eventProperties?window.appboyBridge.logCustomEvent(t,e.eventProperties):window.appboyBridge.logCustomEvent(t)}},buildSetFirstNameCallback:function(e){return function(){var t=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.value);window.appboyBridge.getUser().setFirstName(t)}},buildSetLastNameCallback:function(e){return function(){var t=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.value);window.appboyBridge.getUser().setLastName(t)}},buildRedirectCallback:function(e){return function(){var t=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.value),n=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.useWebview),r=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.target),a=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.action);try{var i=new URL(t);"DEEP_LINK"===a?("http:"===i.protocol||"https:"===i.protocol)&&i.searchParams.append("abDeepLink","true"):"REDIRECT_TO_URL"===a&&"true"!==n&&("http:"===i.protocol||"https:"===i.protocol)&&i.searchParams.append("abExternalOpen","true"),t=i.toString()}catch(e){}"_blank"===r||-1!==t.indexOf("abExternalOpen=true")&&"{{targeted_device.${platform} | default: 'unknown'}}"==="web".valueOf()?window.open(t,"_blank"):window.top.location.href=t}},buildGoToPageCallback:function(e){return function(){var t=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.value),n=Array.from(document.querySelectorAll(".bz-page")),r=Array.from(document.querySelectorAll(".page-styles"));n.forEach(function(e){t!==e.getAttribute("page-id")?(e.classList.add("inactive"),e.classList.remove("active")):(e.classList.remove("inactive"),e.classList.add("active"))}),r.forEach(function(e){e.id!=="".concat(t,"-styles")?e.disabled=!0:e.disabled=!1})}},buildLogClickCallback:function(e){return function(){var t=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.value);window.appboyBridge.logClick(t)}},buildRequestPushPermissionCallback:function(){return function(){window.brazeBridge.requestPushPermission()}},buildImmediateDataFlushCallback:function(){return function(){window.appboyBridge.requestImmediateDataFlush()}},buildSetPhoneNumberCallback:function(e){return function(){var t=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.value);window.appboyBridge.getUser().setPhoneNumber(t)}},buildSetEmailCallback:function(e){return function(){var t=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.value);window.appboyBridge.getUser().setEmail(t)}},buildSubmitFormDataCallback:function(t){return function(){var n,a,i,l=window.htmlEventTraitHandler.expressionHelper.evalExpression(t.value),o=e().querySelectorAll('[data-form-id="'.concat(l,'"]')),s=function(e){o.forEach(function(t){t.querySelectorAll("input").forEach(function(t){t.disabled=e})})},u=function(e){if(!e)return null;var t=window.htmlEventTraitHandler.expressionHelper.evalExpression(e);return document.getElementById(t)},d=u(t.spinnerContainerIdentifier),E=u(t.loadingSpinnerIdentifier),c=!!E&&!!d;if(c){s(!0);var p=d.firstChild;E.classList.remove("hidden"),d.insertBefore(E,p)}null==(n=window.brazeBridge)||null==(n=n.landingPages)||null==(a=n.initializeSdk)||a.call(n);for(var v=0;v<o.length;v++)if(function(e){var t=e.getAttribute("data-fetch-html-type");return!!((window.htmlEventTraitHandler.fetchHTMLPropertiesHelper.get(t)||window.htmlEventTraitHandler.fetchHTMLPropertiesHelper.get("default"))(e).value||"checkbox"===t)}(o[v])&&o[v].hasAttribute("data-braze-submission")){var T=JSON.parse(o[v].getAttribute("data-braze-submission"));window.htmlEventTraitHandler.brazeEventHelper.evalBrazeEventCallbacks(T)}if(null!=(i=window.bzMetadata)&&i.surveyResponses&&Object.keys(window.bzMetadata.surveyResponses).length>0){var w=window.htmlEventTraitHandler.metadataHelpers.getTrackingInfo(),b=window.htmlEventTraitHandler.metadataHelpers.getMessageExtras(),m=Object.values(window.bzMetadata.surveyResponses),h=t.finalResponseSubmitted?"brz.survey.final_response_submitted":"brz.survey.in_progress_response_submitted";window.appboyBridge.logCustomEvent(h,{survey_session_id:r.getSurveySessionId(),tracking_info_id:w,message_extra:b,responses:m})}window.appboyBridge.requestImmediateDataFlush(function(){c&&(s(!1),E.classList.add("hidden"))})}},buildAddToSubscriptionGroupCallback:function(e){return function(){var t=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.value);window.appboyBridge.getUser().addToSubscriptionGroup(t)}},buildRemoveFromSubscriptionGroupCallback:function(e){return function(){var t=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.value);window.appboyBridge.getUser().removeFromSubscriptionGroup(t)}},buildSetCustomUserAttributeCallback:function(e){return function(){var t=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.key),n=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.value);window.appboyBridge.getUser().setCustomUserAttribute(t,n)}},buildAddToCustomAttributeArrayCallback:function(e){return function(){var t=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.key),n=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.value);Array.isArray(n)?n.forEach(function(e){window.appboyBridge.getUser().addToCustomAttributeArray(t,e)}):window.appboyBridge.getUser().addToCustomAttributeArray(t,n)}},buildRemoveFromCustomAttributeArrayCallback:function(e){return function(){var t=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.key),n=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.value);window.appboyBridge.getUser().removeFromCustomAttributeArray(t,n)}},buildIncrementCustomUserAttributeCallback:function(e){return function(){var t=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.key),n=window.htmlEventTraitHandler.expressionHelper.evalExpression(e.value);window.appboyBridge.getUser().incrementCustomUserAttribute(t,n)}},buildLogSurveyResponseCallback:function(e){return function(){var t=i(e.questionId),n=window.bzMetadata.surveyResponses[t],r=n?n.id:crypto.randomUUID(),a=i(e.response),l={question_id:t,id:r};"boolean"==typeof a?l.boolean_response=a:Array.isArray(a)?l.array_response=a:"object"==typeof a&&null!==a&&"score"in a?l.nps_response=a:l.string_response=String(a),window.bzMetadata.surveyResponses[t]=l}}},expressionHelper:{evalExpression:i,buildExpressionCallback:function(e){if(!e)return function(){};switch(e.operator){case window.htmlEventTraitHandler.expressionTypes.FETCH_HTML_VALUE:return window.htmlEventTraitHandler.expressionHelper.buildFetchHTMLValueExpressionCallback(e);case window.htmlEventTraitHandler.expressionTypes.VALIDATE_HTML_VALUE:return window.htmlEventTraitHandler.expressionHelper.buildValidateHTMLValueExpressionCallback(e);case window.htmlEventTraitHandler.expressionTypes.AND:return window.htmlEventTraitHandler.expressionHelper.buildAndExpressionCallback(e);case window.htmlEventTraitHandler.expressionTypes.BLANK:return window.htmlEventTraitHandler.expressionHelper.buildBlankExpressionCallback(e);case window.htmlEventTraitHandler.expressionTypes.LITERAL_VALUE:case window.htmlEventTraitHandler.expressionTypes.LIQUID_INPUT:return window.htmlEventTraitHandler.expressionHelper.buildLiteralValueExpressionCallback(e);case window.htmlEventTraitHandler.expressionTypes.TRUTHY:return window.htmlEventTraitHandler.expressionHelper.buildTruthyValueExpressionCallback(e);case window.htmlEventTraitHandler.expressionTypes.VALIDATE_FORM:return window.htmlEventTraitHandler.expressionHelper.buildFormValidationExpressionCallback(e);case window.htmlEventTraitHandler.expressionTypes.IS_NUMERIC:case window.htmlEventTraitHandler.expressionTypes.NOT:case window.htmlEventTraitHandler.expressionTypes.RANGE:return function(){return null}}},buildFetchHTMLValueExpressionCallback:function(e){return function(){var t=window.htmlEventTraitHandler.getHTMLElementByExpression(e.value);if(t){var n=t.getAttribute("data-fetch-html-type"),r=window.htmlEventTraitHandler.fetchHTMLPropertiesHelper.get(n);return r?r(t).value:window.htmlEventTraitHandler.fetchHTMLPropertiesHelper.get("default")(t).value}return""}},buildValidateHTMLValueExpressionCallback:function(e){return function(){var t=a(e.value);if(!t)return!0;var n=t.getAttribute("data-validate-html-type"),r=window.htmlEventTraitHandler.validateHtmlValueHelper.get(n);return!r||r(t)}},buildAndExpressionCallback:function(e){return function(){if(e.doNotShortCircuit){var t=!0;return e.args.forEach(function(e){window.htmlEventTraitHandler.expressionHelper.evalExpression(e)||(t=!1)}),t}return e.args.every(function(e){return window.htmlEventTraitHandler.expressionHelper.evalExpression(e)})}},buildBlankExpressionCallback:function(e){return function(){return!window.htmlEventTraitHandler.expressionHelper.evalExpression(e.value)}},buildLiteralValueExpressionCallback:function(e){return function(){return e.value}},buildFormValidationExpressionCallback:function(t){var n=function(e,t){t?(e.classList.remove("is-invalid"),e.classList.remove("shake")):(e.classList.add("is-invalid"),e.classList.add("shake"),setTimeout(function(){e.classList.remove("shake")},500))},r=function(e){var t="checkbox"!==e.getAttribute("data-fetch-html-type"),n=e.getAttribute("data-form-input-required");try{var r=JSON.parse(n);if(!r)return t;return window.htmlEventTraitHandler.expressionHelper.evalExpression(r)}catch(e){return t}};return function(){var a=!0,i=window.htmlEventTraitHandler.expressionHelper.evalExpression(t.value);return e().querySelectorAll('[data-form-id="'.concat(i,'"]')).forEach(function(e){var t=e.getAttribute("data-fetch-html-type");if(t){var i=(window.htmlEventTraitHandler.fetchHTMLPropertiesHelper.get(t)||window.htmlEventTraitHandler.fetchHTMLPropertiesHelper.get("default"))(e),l=!0;if(i.value){var o=null;if(o=e.hasAttribute("data-braze-validation")?e:e.querySelector("[data-braze-validation]"))try{l=JSON.parse(o.getAttribute("data-braze-validation")).every(function(e){return window.htmlEventTraitHandler.expressionHelper.evalExpression(e)})}catch(e){}}else r(e)&&(l=!1);a=a&&l,n(i.highlightElement,l)}}),a}},buildTruthyValueExpressionCallback:function(e){return function(){return!!window.htmlEventTraitHandler.expressionHelper.evalExpression(e.value)}}},getCurrentPageElement:e}
+}.bind(items[i]))();
+          }</script>
+    <script id="PJsM7Tl2rJw8ouaYi-script">var props = {"ir1yei":{"backgroundImagePayload":{"url":"https://braze-images.com/appboy/communication/assets/image_assets/images/69f3bb0945611b008153e1d7/original.png?1777580807","on":false,"width":1600,"height":2850,"maxWidth":95,"maxWidthUnit":"%"},"display-type":{"value":"modal"},"onclickContract":[{"trigger":{"type":"click"},"expression":null,"brazeEvents":[{"eventType":"REQUEST_IMMEDIATE_DATA_FLUSH"}]}],"onclickContractByPlatform":[{"trigger":{"type":"click"},"expression":[{"value":{"value":"
+{% if {{targeted_device.${platform}}} == 'web' %}
+true
+{% else %}
+{% endif %}
+","operator":"LITERAL_VALUE"},"operator":"TRUTHY"}],"brazeEvents":[{"eventType":"REQUEST_IMMEDIATE_DATA_FLUSH"}]},{"trigger":{"type":"click"},"expression":[{"value":{"value":"
+{% if {{targeted_device.${platform}}} == 'android' %}
+true
+{% else %}
+{% endif %}
+","operator":"LITERAL_VALUE"},"operator":"TRUTHY"}],"brazeEvents":[{"eventType":"REQUEST_IMMEDIATE_DATA_FLUSH"}]},{"trigger":{"type":"click"},"expression":[{"value":{"value":"
+{% if {{targeted_device.${platform}}} == 'ios' %}
+true
+{% else %}
+{% endif %}
+","operator":"LITERAL_VALUE"},"operator":"TRUTHY"}],"brazeEvents":[{"eventType":"REQUEST_IMMEDIATE_DATA_FLUSH"}]}],"onclick-by-platform-toggled":{"value":false},"clickableWithoutBackgroundImage":false}};
+          var ids = Object.keys(props).map(function(id) { return '#'+id }).join(',');
+          var els = document.querySelectorAll(ids);
+          for (var i = 0, len = els.length; i < len; i++) {
+            var el = els[i];
+            (function(e){var t=this,n=e.backgroundImagePayload,a=e.clickableWithoutBackgroundImage,o=e["display-type"],r=e.onclickContract,i=e.onclickContractByPlatform,l=e["onclick-by-platform-toggled"],s=1===this.children.length&&this.children[0].classList.contains("bz-sctn"),c=function(e,t){var n;return null==(n=e.closest('[data-gjs-type="background"]'))?void 0:n.querySelector('[data-gjs-type="bz_modal_'+t+'_controls"]')},u=function(e,t,n,a){var o=c(e,t);if(o){if(n){var r="".concat(n,"px");o.style.width=r,o.style.maxWidth=r,o.style.minWidth=r}if(a){var i="".concat(a,"px");o.style.height=i,o.style.maxHeight=i,o.style.minHeight=i}}},d=function(e){e.style.width=null,e.style.height=null,e.style.maxWidth=null,e.style.maxHeight=null,e.style.minWidth=null,e.style.minHeight=null,e.style.backgroundImage=null,e.style.backgroundPosition=null,e.style.backgroundSize=null,u(e,"top",null,null),u(e,"bottom",null,null),s?e.style.display="block":e.style.display="flex"},p=function(e,t){if(e){if("px"===t)return e;else if("%"==t)return Math.max(Math.min(96,e),10)/100*window.innerWidth}return 450},m=function(e,t,n,a,o){e.style.width="".concat(t,"px"),e.style.maxWidth="".concat(t,"px"),e.style.minWidth="".concat(t,"px"),e.style.backgroundImage='url("'.concat(a,'")'),s?e.style.display="block":e.style.display="flex",o?(e.style.backgroundPosition="center",e.style.backgroundSize="cover",e.style.height=null,e.style.maxHeight=null,e.style.minHeight=null):(e.style.height="".concat(n,"px"),e.style.maxHeight="".concat(n,"px"),e.style.minHeight="".concat(n,"px"),e.style.backgroundSize="".concat(t,"px ").concat(n,"px"))},g=function(e,t,n){var a=e-t;return a<n?a:null},f=function(e,t){var n=t.url,a=window.innerWidth;m(e,a,null,n,!0),u(e,"top",a,null),u(e,"bottom",a,null)},b=function(e,t){var a,o=t.width,r=t.height,i=t.url,l=c(e,"top"),s=null!=(a=null==l?void 0:l.clientHeight)?a:0,d=window.innerHeight-30-s,f=window.innerWidth-30,b=o/r,v=p(n.maxWidth,n.maxWidthUnit),h=Math.max(325,Math.min(v=Math.min(f,Math.max(v,325)),o)),y=h/b;if(100<y&&y<d||325<(h=(y=Math.max(100,Math.min(d,r)))*b)&&h<v){m(e,h,y,i,!1),u(e,"top",h,null),u(e,"bottom",h,g(d,y,s));return}m(e,h=v,null,i,!0),u(e,"top",h,null),u(e,"bottom",h,null)},v=function(e,t){var n=window.matchMedia("(max-width: 600px) and (orientation: portrait)").matches||window.matchMedia("(max-height: 600px) and (orientation: landscape)").matches,a=(null==o?void 0:o.value)==="fullscreen";if(t.width&&t.height)a&&n?f(e,t):b(e,t);else{var r=setTimeout(function(){i.src="",d(e)},2e3),i=new Image;i.onload=function(){clearTimeout(r),t.width=this.naturalWidth,t.height=this.naturalHeight,a&&n?f(e,t):b(e,t)},i.onerror=function(){clearTimeout(r),d(e)},i.src=t.url}},h=!n||!n.url||!n.on;if(h)d(this);else{var y=this.className+":"+this.id+":resize",x=window.meta||{};x[y]&&removeEventListener("resize",x[y]);var w=function(){v(t,n)};x[y]=w,window.meta=x,addEventListener("resize",w),v(this,n)}if(a||!h){var C,E=r;null!=l&&l.value&&(null==i?void 0:i.length)>0&&(E=i),null==(C=window.htmlEventTraitHandler)||C.addEventListenerByEventTraits(this,E)}}.bind(el))(props[el.id]);
+          }
+          var props = {"ixcfwy":{"onclickContract":[{"trigger":{"type":"click"},"brazeEvents":[{"eventType":"LOG_CLICK","value":{"operator":"LITERAL_VALUE","value":"0"}},{"eventType":"REDIRECT","value":{"operator":"LITERAL_VALUE","value":"bgeneralprod://personal/request/products/accounts"},"useWebview":{"operator":"LITERAL_VALUE","value":"false"},"action":{"operator":"LITERAL_VALUE","value":"DEEP_LINK"},"target":{"operator":"LITERAL_VALUE"}},{"eventType":"REQUEST_IMMEDIATE_DATA_FLUSH"},{"eventType":"CLOSE_MESSAGE"}]}],"onclickContractByPlatform":[{"trigger":{"type":"click"},"expression":[{"value":{"value":"
+{% if {{targeted_device.${platform}}} == 'web' %}
+true
+{% else %}
+{% endif %}
+","operator":"LITERAL_VALUE"},"operator":"TRUTHY"}],"brazeEvents":[{"eventType":"REQUEST_IMMEDIATE_DATA_FLUSH"},{"eventType":"CLOSE_MESSAGE"}]},{"trigger":{"type":"click"},"expression":[{"value":{"value":"
+{% if {{targeted_device.${platform}}} == 'android' %}
+true
+{% else %}
+{% endif %}
+","operator":"LITERAL_VALUE"},"operator":"TRUTHY"}],"brazeEvents":[{"eventType":"REQUEST_IMMEDIATE_DATA_FLUSH"},{"eventType":"CLOSE_MESSAGE"}]},{"trigger":{"type":"click"},"expression":[{"value":{"value":"
+{% if {{targeted_device.${platform}}} == 'ios' %}
+true
+{% else %}
+{% endif %}
+","operator":"LITERAL_VALUE"},"operator":"TRUTHY"}],"brazeEvents":[{"eventType":"REQUEST_IMMEDIATE_DATA_FLUSH"},{"eventType":"CLOSE_MESSAGE"}]}],"onclick-by-platform-toggled":{"value":false},"target":"_blank"}};
+          var ids = Object.keys(props).map(function(id) { return '#'+id }).join(',');
+          var els = document.querySelectorAll(ids);
+          for (var i = 0, len = els.length; i < len; i++) {
+            var el = els[i];
+            (function(e){var t,n=e.onclickContract,a=e.onclickContractByPlatform,o=e["onclick-by-platform-toggled"],r=e.target,i=this.getAttribute("href");if(i&&!["","#"].includes(i))return void this.addEventListener("click",function(e){e.preventDefault(),window.open(i,r)});var l=n;null!=o&&o.value&&(null==a?void 0:a.length)>0&&(l=a),null==(t=window.htmlEventTraitHandler)||t.addEventListenerByEventTraits(this,l)}.bind(el))(props[el.id]);
+          }
+          var props = {"iqksv7":{"shouldLogClick":true},"i00cok":{"shouldLogClick":true}};
+          var ids = Object.keys(props).map(function(id) { return '#'+id }).join(',');
+          var els = document.querySelectorAll(ids);
+          for (var i = 0, len = els.length; i < len; i++) {
+            var el = els[i];
+            (function(e){var t=e.shouldLogClick;this.onclick=function(e){e.stopPropagation&&e.stopPropagation(),t&&window.appboyBridge.logClick("Close Message"),window.appboyBridge.requestImmediateDataFlush(),window.appboyBridge.closeMessage()}}.bind(el))(props[el.id]);
+          }</script>
+  </body>
+</html>
